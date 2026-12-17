@@ -151,6 +151,8 @@ Part mechanics worth noting: Drawbridge's chip never measures the bridge (warnin
 
 ## C. The full 427-entry serialized component catalog
 
+> CORRECTION, Dec 17, 2026: the verified entry count is 398, not 427. A full transcription of the docs.rs source (~/workspace/brickadia-lab/catalogs/components.json) shows the catalog array holds 398 entries; 427 was the source line number of the array's closing bracket, and this section's numbering, which runs to 427, overcounts by 29 (the tail block contains many near-duplicate and alternate-name getter families). The 398 figure is independently corroborated by the 398 component types in the Wirescript compiler's GlobalData, measured in the lab dissections. Treat the numbering in this section as approximate in the tail block; use the lab extraction for exact lookups.
+
 Source for every entry: https://docs.rs/brdb/latest/src/brdb/assets/component_catalog.rs.html
 Format: SerializedName | host brick asset(s) | inputs -> outputs. The full table follows immediately below as section C-table.
 

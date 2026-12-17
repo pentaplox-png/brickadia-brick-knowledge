@@ -15,7 +15,7 @@ This folder is the source of truth for rebuilding the Brickadia Wire Logic Docum
 - Get Pickup for Item (References) is the correct name; not "Item Asset to Pickup Asset".
 - Function Entry exists (Loops & Functions). Round End Event exists alongside Player Wins / Team Wins.
 - Do NOT add a Constant/Const brick entry; it exists only at the brdb save-file layer, not as a placeable catalog brick.
-- No XNOR gate, no DeltaTime gate.
+- No XNOR gate. No DeltaTime gate in the 455-brick in-game catalog (corrected Dec 17, 2026): a DeltaTime gate exists at the serialized layer (BrickComponentType_Expr_DeltaTime) and DeltaTime() exists as a Wirescript builtin; in-game placeability is an open item pending Sean's check (see open-items.md).
 
 ## Ground truth from Sean's in-game session (2026-12-16 evening, in in-game-ground-truth-notes.md)
 - Full port/property records for: Seat Control Splitter (12 outputs), Vehicle Engine (58 inputs/properties, 3 outputs: Control Drive & Steer, Stalling, Speed), Seat (full property list; outputs only Character and Is Occupied), Rigid Bearing (7 in, 3 out), Rigid Slider (7 in, 3 out), Aerodynamic Surface (11 inputs), Wheel Joint (22 inputs), Gyroscope (7 inputs), Thruster (8 inputs).
