@@ -4,6 +4,7 @@ Community documentation for Brickadia's wire system: every brick in the in-game 
 
 ## Start here
 
+- **[Every brick, explained for beginners](bricks.html)** - a noob-friendly, wiki-style guide listing all 455 bricks and the 27 components, what each one does and why you would use it, in plain language. No scripting knowledge needed.
 - **[Full documentation page](index.html)** - the complete documentation as a single page: the 455-brick in-game catalog (Physics 78, Mechanics 25, Wires - Circuits 132, Wires - Data 72, Wires - Gameplay 148), per-brick inputs, outputs, and types, the port color code, and worked recipes. Download or open it in a browser.
 
 ## Sources and method

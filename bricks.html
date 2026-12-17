@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Brickadia Brick - What Each One Does</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; margin: 0; padding: 0 1rem 3rem; }
+  .wrap { max-width: 52rem; margin: 0 auto; }
+  header { padding: 1.5rem 0 0.5rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+  .note { background: rgba(127,127,127,0.15); border-radius: 0.5rem; padding: 0.75rem 1rem; }
+  nav.toc { margin: 1rem 0; }
+  nav.toc ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav.toc a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid rgba(127,127,127,0.5); border-radius: 2rem; text-decoration: none; color: inherit; }
+  section { margin-top: 2rem; }
+  h2 { font-size: 1.4rem; border-bottom: 2px solid rgba(127,127,127,0.4); padding-bottom: 0.25rem; }
+  h2 .count { font-size: 1rem; font-weight: normal; opacity: 0.75; }
+  h3 { font-size: 1.1rem; margin: 1.25rem 0 0.25rem; }
+  ul.bricks { list-style: none; padding: 0; margin: 0.25rem 0 0.5rem; }
+  ul.bricks li { padding: 0.3rem 0; border-bottom: 1px solid rgba(127,127,127,0.15); }
+  ul.bricks li strong { font-weight: 600; }
+  footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.75; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Every Brickadia Brick - What Each One Does</h1>
+  <p class="note">New to Brickadia? This is a beginner's guide to every brick in the game: what each one does, in plain words, no experience needed. It is part of the Brickadia Brick Knowledge repo. If you later want the full detail on exactly how each brick connects to others, that lives in the main documentation page (index.html).</p>
+</header>
+<nav class="toc">
+  <ul>
+    <li><a href="#physics">Physics (78)</a></li>
+    <li><a href="#mechanics">Mechanics (25)</a></li>
+    <li><a href="#circuits">Wires - Circuits (132)</a></li>
+    <li><a href="#data">Wires - Data (72)</a></li>
+    <li><a href="#gameplay">Wires - Gameplay (148)</a></li>
+    <li><a href="#components">Components (27)</a></li>
+  </ul>
+</nav>
+
+<section id="physics">
+<h2>Physics <span class="count">(78 bricks)</span></h2>
+<p>Moving parts: joints that connect builds together, wheels, and flying parts. Most of these are physical pieces you build with, not wire gates.</p>
+
+<h3>Joints</h3>
+<ul class="bricks">
+<li><strong>Bearing</strong> - A joint that lets the attached part spin freely around one axis, like a hinge for wheels and rotors.</li>
+<li><strong>Bearing (Motor)</strong> - A powered bearing that spins the attached part on its own, no pushing needed.</li>
+<li><strong>Bearing (Rigid)</strong> - A bearing that drives the attached part to a target angle and holds it there instead of letting it spin freely.</li>
+<li><strong>Bearing (Servo)</strong> - A bearing that carefully turns the attached part to an exact angle you choose.</li>
+<li><strong>Socket</strong> - A joint that lets the attached part pivot in several directions at once, like a ball-and-socket joint.</li>
+<li><strong>Slider</strong> - A joint that lets the attached part slide back and forth along a straight track.</li>
+<li><strong>Slider (Motor)</strong> - A powered slider that pushes the attached part along its track on its own.</li>
+<li><strong>Slider (Rigid)</strong> - A slider that drives the attached part to a target spot on its track and holds it there.</li>
+<li><strong>Slider (Servo)</strong> - A slider that carefully moves the attached part to an exact position on its track.</li>
+<li><strong>Wheel Joint</strong> - The axle joint a wheel mounts onto, with settings for driving, steering, and suspension.</li>
+<li><strong>Physics Wheel Joint</strong> - A wheel mount that is simulated by the physics system, giving a bouncier, more physical suspension feel.</li>
+</ul>
+
+<h3>Micro Joints</h3>
+<ul class="bricks">
+<li><strong>Micro Bearing</strong> - A tiny version of the Bearing, for small builds: lets the attached part spin freely.</li>
+<li><strong>Micro Bearing (Rigid)</strong> - A tiny rigid bearing: drives the attached part to a target angle and holds it there.</li>
+<li><strong>Micro Motor</strong> - A tiny powered joint that spins the attached part on its own.</li>
+<li><strong>Micro Physics Wheel Joint</strong> - A tiny version of the physics-simulated wheel mount.</li>
+<li><strong>Micro Servo</strong> - A tiny servo joint that turns the attached part to an exact angle you choose.</li>
+<li><strong>Micro Slider</strong> - A tiny version of the Slider: lets the attached part slide along a straight track.</li>
+<li><strong>Micro Slider (Motor)</strong> - A tiny powered slider that pushes the attached part along its track.</li>
+<li><strong>Micro Slider (Rigid)</strong> - A tiny rigid slider: drives the attached part to a target spot on its track and holds it there.</li>
+<li><strong>Micro Slider (Servo)</strong> - A tiny servo slider that moves the attached part to an exact position on its track.</li>
+<li><strong>Micro Socket</strong> - A tiny version of the Socket, pivoting in several directions at once.</li>
+<li><strong>Micro Wheel Joint</strong> - A tiny version of the Wheel Joint, for small vehicles.</li>
+</ul>
+
+<h3>Wheels</h3>
+<p>Wheels are looks, mostly: pick the style you like and mount it on a wheel joint.</p>
+<ul class="bricks">
+<li><strong>Caster</strong> - A small swiveling caster wheel, like the ones on office chairs and carts.</li>
+<li><strong>Go-Kart</strong> - A go-kart style wheel.</li>
+<li><strong>Landing Gear A</strong> - An aircraft landing gear wheel.</li>
+<li><strong>Railroad A</strong> - A train wheel, shaped for running on rails.</li>
+<li><strong>Skateboard</strong> - A skateboard wheel.</li>
+<li><strong>Deep A</strong> - A deep-dish style wheel, variant A.</li>
+<li><strong>Deep B</strong> - A deep-dish style wheel, variant B.</li>
+<li><strong>Deep C</strong> - A deep-dish style wheel, variant C.</li>
+<li><strong>Dog Dish A</strong> - A classic dog-dish hubcap style wheel.</li>
+<li><strong>Dollar Sign</strong> - A wheel with a dollar-sign spoke design.</li>
+<li><strong>Wagon A</strong> - A wagon style wheel, variant A.</li>
+<li><strong>Wagon B</strong> - A wagon style wheel, variant B.</li>
+<li><strong>Whitewall A</strong> - A classic whitewall tire, variant A.</li>
+<li><strong>Whitewall B</strong> - A classic whitewall tire, variant B.</li>
+<li><strong>Muscle A</strong> - A muscle-car style wheel, variant A.</li>
+<li><strong>Muscle B</strong> - A muscle-car style wheel, variant B.</li>
+<li><strong>Racing A</strong> - A racing style wheel, variant A.</li>
+<li><strong>Racing B</strong> - A racing style wheel, variant B.</li>
+<li><strong>Sport A</strong> - A sport style wheel, variant A.</li>
+<li><strong>Sport B</strong> - A sport style wheel, variant B.</li>
+<li><strong>Sport C</strong> - A sport style wheel, variant C.</li>
+<li><strong>Sport D</strong> - A sport style wheel, variant D.</li>
+<li><strong>Super A</strong> - A performance style wheel, variant A.</li>
+<li><strong>Super A (Inverted)</strong> - The Super A wheel, flipped to face the other way.</li>
+<li><strong>Super B</strong> - A performance style wheel, variant B.</li>
+<li><strong>Salad-Spinner</strong> - A novelty wheel with a salad-spinner look.</li>
+<li><strong>Salad-Spinner (Inverted)</strong> - The Salad-Spinner wheel, flipped to face the other way.</li>
+<li><strong>Stance A</strong> - A stance style wheel, variant A.</li>
+<li><strong>Stance B</strong> - A stance style wheel, variant B.</li>
+<li><strong>Stance C</strong> - A stance style wheel, variant C.</li>
+<li><strong>Steel A</strong> - A plain steel style wheel, variant A.</li>
+<li><strong>Steel B</strong> - A plain steel style wheel, variant B.</li>
+<li><strong>Tuner A</strong> - A tuner style wheel, variant A.</li>
+<li><strong>Tuner B</strong> - A tuner style wheel, variant B.</li>
+<li><strong>Tuner C</strong> - A tuner style wheel, variant C.</li>
+<li><strong>Tuner C (Inverted)</strong> - The Tuner C wheel, flipped to face the other way.</li>
+<li><strong>Tuner D</strong> - A tuner style wheel, variant D.</li>
+<li><strong>Tuner E</strong> - A tuner style wheel, variant E.</li>
+<li><strong>Tuner F</strong> - A tuner style wheel, variant F.</li>
+<li><strong>Off-Road A</strong> - A chunky off-road wheel, variant A.</li>
+<li><strong>Off-Road B</strong> - A chunky off-road wheel, variant B.</li>
+<li><strong>Tracked A</strong> - A tread-style wheel for tracked vehicles like tanks.</li>
+<li><strong>Tracked Sprocket A</strong> - The drive sprocket that moves a tracked vehicle's tread.</li>
+<li><strong>Truck A</strong> - A heavy truck style wheel, variant A.</li>
+<li><strong>Truck B</strong> - A heavy truck style wheel, variant B.</li>
+<li><strong>Truck C</strong> - A heavy truck style wheel, variant C.</li>
+</ul>
+
+<h3>Flight</h3>
+<ul class="bricks">
+<li><strong>2x2 Thruster</strong> - A thruster that pushes whatever it is attached to, used to make builds fly or give them a boost.</li>
+<li><strong>2x4 Aerodynamic Surface</strong> - A small wing surface: it makes lift as air flows over it and can be steered by wires, like a plane's wing flap.</li>
+<li><strong>2x8 Aerodynamic Surface</strong> - A medium wing surface that makes lift and can be steered by wires.</li>
+<li><strong>4x8 Aerodynamic Surface</strong> - A large wing surface that makes lift and can be steered by wires.</li>
+<li><strong>4x16 Aerodynamic Surface</strong> - The largest wing surface, for big aircraft builds.</li>
+<li><strong>2x4f Vertical Aerodynamic Surface</strong> - A small upright wing surface, like a tail fin: it pushes sideways and helps steer flying builds left and right.</li>
+<li><strong>2x8f Vertical Aerodynamic Surface</strong> - A medium upright wing surface for sideways lift and steering.</li>
+<li><strong>4x8f Vertical Aerodynamic Surface</strong> - A large upright wing surface for sideways lift and steering.</li>
+<li><strong>4x12f Vertical Aerodynamic Surface</strong> - The largest upright wing surface, for big aircraft builds.</li>
+</ul>
+
+<h3>Physics Objects</h3>
+<ul class="bricks">
+<li><strong>Ball (Resizable)</strong> - A physics ball you can resize. It rolls, bounces, and can be knocked around the world.</li>
+</ul>
+</section>
+
+<section id="mechanics">
+<h2>Mechanics <span class="count">(25 bricks)</span></h2>
+<p>Interactive building blocks: spawn points, buttons, seats, speakers, vehicle control parts, hazards, and weapons.</p>
+
+<h3>Gameplay</h3>
+<ul class="bricks">
+<li><strong>Bot Spawnpoint</strong> - The spot where bots appear in the world.</li>
+<li><strong>Checkpoint</strong> - A point on a course: when a player reaches it, their progress is recorded.</li>
+<li><strong>Goalpoint</strong> - The finish point of a course or race.</li>
+<li><strong>Prefab Spawn Point</strong> - A spot where a saved build (a prefab) can be brought into the world.</li>
+<li><strong>Spawnpoint</strong> - The spot where players appear when they join or respawn.</li>
+</ul>
+
+<h3>Interactive</h3>
+<ul class="bricks">
+<li><strong>Button</strong> - A button players can press, handy for triggering wires.</li>
+<li><strong>Square Button</strong> - A square version of the Button.</li>
+<li><strong>Target</strong> - A target that reacts when it gets hit, like a shooting-range target.</li>
+<li><strong>Toggle Switch</strong> - A switch that stays on after you flip it, and off after you flip it again.</li>
+</ul>
+
+<h3>Seats</h3>
+<ul class="bricks">
+<li><strong>Seat</strong> - A seat a player can sit in to control a vehicle or machine. It has settings for the camera and for flying controls, and it tells your wires who is sitting in it and whether anyone is sitting there at all.</li>
+</ul>
+
+<h3>Audio</h3>
+<ul class="bricks">
+<li><strong>1x1f Speaker</strong> - A small speaker brick that plays sound out into the world around it.</li>
+<li><strong>2x2f Speaker</strong> - A larger speaker brick that plays sound out into the world around it.</li>
+</ul>
+
+<h3>Control Units</h3>
+<ul class="bricks">
+<li><strong>Gyroscope</strong> - Helps keep a vehicle level and steady by pushing back against tipping and spinning, and it can be driven by wires.</li>
+<li><strong>Seat Control Splitter</strong> - Takes what the seated player is doing with their keyboard and mouse - moving, looking, clicking, scrolling - and hands each action to your wires as its own separate signal.</li>
+<li><strong>Vehicle Engine</strong> - The brain of a vehicle. One brick drives the wheels, thrusters, gyroscopes, and wing surfaces, with a long list of settings for how the vehicle handles on the ground, in the air, and in water.</li>
+<li><strong>Vehicle Engine (Slim)</strong> - A slimmer version of the Vehicle Engine, for smaller builds.</li>
+<li><strong>Weight Brick</strong> - A brick whose weight you can adjust. Use it as ballast to balance vehicles and other builds.</li>
+</ul>
+
+<h3>Zone Projector</h3>
+<ul class="bricks">
+<li><strong>2x2f Zone Projector</strong> - Projects an invisible trigger area into the world. The Zones wire gates (in Wires - Gameplay) react when players, bricks, or other things enter or leave that area.</li>
+</ul>
+
+<h3>Hazards</h3>
+<ul class="bricks">
+<li><strong>1x1f Spike Plate</strong> - A small flat plate of spikes that hurts players who touch it.</li>
+<li><strong>2x2 Spike</strong> - A block of spikes that hurts players who touch it.</li>
+<li><strong>2x2f Spike Plate</strong> - A flat plate of spikes that hurts players who touch it.</li>
+<li><strong>4x4 Spike</strong> - A large block of spikes that hurts players who touch it.</li>
+<li><strong>4x4f Spike Plate</strong> - A large flat plate of spikes that hurts players who touch it.</li>
+<li><strong>Spike</strong> - A single spike that hurts players who touch it.</li>
+</ul>
+
+<h3>Weaponry</h3>
+<ul class="bricks">
+<li><strong>2x2 Cannon</strong> - A mounted cannon that fires projectiles.</li>
+</ul>
+</section>
+
+<section id="circuits">
+<h2>Wires - Circuits <span class="count">(132 bricks)</span></h2>
+<p>The thinking parts of a circuit: yes/no logic, comparisons, timing, loops, and math. Signals travel along wires between these bricks; some bricks just pass values along, and others fire a trigger that makes things happen.</p>
+
+<h3>Organization</h3>
+<ul class="bricks">
+<li><strong>Microchip</strong> - A container that holds a whole circuit inside a single brick, keeping big builds tidy. Chips can even hold other chips.</li>
+<li><strong>Microchip Input</strong> - A doorway on a Microchip: it brings a value or signal from outside the chip into the circuit inside.</li>
+<li><strong>Microchip Output</strong> - A doorway on a Microchip: it sends a value or signal from inside the chip out to the rest of your build.</li>
+<li><strong>Rerouter</strong> - A pass-through point that lets you bend and tidy your wire paths. It changes nothing; the signal just passes through.</li>
+</ul>
+
+<h3>Logic</h3>
+<p>These work with yes/no answers. They are the basic building blocks of decision-making in a circuit.</p>
+<ul class="bricks">
+<li><strong>NOT</strong> - Flips a yes/no answer: yes becomes no, and no becomes yes.</li>
+<li><strong>AND</strong> - Answers yes only when both of its inputs are yes.</li>
+<li><strong>OR</strong> - Answers yes when either input is yes, or both are.</li>
+<li><strong>XOR</strong> - Answers yes when exactly one of its two inputs is yes, but not both.</li>
+<li><strong>NAND</strong> - The opposite of AND: it answers no only when both inputs are yes, and yes otherwise.</li>
+<li><strong>NOR</strong> - The opposite of OR: it answers yes only when both inputs are no.</li>
+</ul>
+
+<h3>Comparison</h3>
+<ul class="bricks">
+<li><strong>Equal</strong> - Answers yes when two values are the same.</li>
+<li><strong>Not Equal</strong> - Answers yes when two values are different.</li>
+<li><strong>Greater</strong> - Answers yes when the first value is bigger than the second.</li>
+<li><strong>Greater/Equal</strong> - Answers yes when the first value is bigger than the second, or the same as it.</li>
+<li><strong>Less</strong> - Answers yes when the first value is smaller than the second.</li>
+<li><strong>Less/Equal</strong> - Answers yes when the first value is smaller than the second, or the same as it.</li>
+<li><strong>Nearly Equal</strong> - Answers yes when two numbers are close enough to each other, within a small margin you choose.</li>
+</ul>
+
+<h3>Control Flow</h3>
+<ul class="bricks">
+<li><strong>Branch</strong> - A fork in the road for trigger signals: it sends the flow down one of two paths depending on a yes/no input.</li>
+<li><strong>Union</strong> - Merges several trigger paths into one, so a trigger arriving on any of them carries on to the next step.</li>
+<li><strong>Select</strong> - A chooser: it passes on one of two values, picked by a yes/no input.</li>
+<li><strong>Swap</strong> - Swaps two values around, so each one comes out where the other went in.</li>
+<li><strong>Toggle</strong> - Every time it gets a trigger, it flips its answer between on and off, like a light switch.</li>
+<li><strong>Counter</strong> - Counts up one step per trigger (0, 1, 2, and so on), then wraps back to the start after the top number you set.</li>
+<li><strong>Edge Detector</strong> - Notices the exact moment a yes/no signal changes, and gives a quick pulse when it turns on and another when it turns off.</li>
+<li><strong>Edge Detector (Exec)</strong> - Watches a number and fires a trigger when the number starts rising or starts falling.</li>
+<li><strong>Change Detector</strong> - Answers yes whenever the value fed into it has changed since a moment ago.</li>
+<li><strong>Change Detector (Exec)</strong> - Sends a trigger whenever the value fed into it changes.</li>
+<li><strong>Change Detector (Array/Map)</strong> - Sends a trigger whenever a connected list or dictionary (see Wires - Data) gets changed.</li>
+</ul>
+
+<h3>Timing</h3>
+<ul class="bricks">
+<li><strong>Buffer (Ticks)</strong> - Holds a value back by a set number of ticks (a tick is one tiny step of game time). It is also the safe way to loop a signal back into itself.</li>
+<li><strong>Buffer (Seconds)</strong> - Holds a value back by a set number of seconds.</li>
+<li><strong>Queue (Ticks)</strong> - A waiting line for signals: it holds them and lets them through one at a time, spaced out in ticks.</li>
+<li><strong>Queue (Seconds)</strong> - A waiting line for signals: it holds them and lets them through one at a time, spaced out in seconds.</li>
+<li><strong>Clock</strong> - A metronome: it sends a trigger pulse over and over, at a pace you set.</li>
+<li><strong>Stopwatch</strong> - Tracks how much time has passed. You can restart it, pause it, and resume it, and it can tell you the time so far and when the time is up.</li>
+<li><strong>Tween</strong> - Smoothly glides a value from where it is to a target over a set time, and sends a trigger when it arrives. Great for smooth motion.</li>
+<li><strong>Dampen</strong> - Smooths out jumpy changes: instead of snapping, its output eases toward the new value, like a camera gliding into place.</li>
+<li><strong>Date Time</strong> - Gives you the current date and time.</li>
+<li><strong>Server Uptime</strong> - Tells you how long the server has been running.</li>
+<li><strong>Unix Time</strong> - Gives the current time as one big number: the seconds counted since January 1, 1970, the standard computers use.</li>
+</ul>
+
+<h3>Loops &amp; Functions</h3>
+<ul class="bricks">
+<li><strong>For Loop</strong> - Repeats a section of your circuit a set number of times, counting as it goes.</li>
+<li><strong>For Loop Entry</strong> - The starting point inside a For Loop, where each repeat pass begins.</li>
+<li><strong>For Each Array</strong> - Repeats a section of your circuit once for every item in a list.</li>
+<li><strong>For Each Array Entry</strong> - The starting point inside a For Each Array loop; each pass, it hands you the current item from the list.</li>
+<li><strong>For Each Map</strong> - Repeats a section of your circuit once for every entry in a dictionary.</li>
+<li><strong>For Each Map Entry</strong> - The starting point inside a For Each Map loop; each pass, it hands you the current entry.</li>
+<li><strong>Break</strong> - Stops the loop it sits inside, jumping out early.</li>
+<li><strong>Function Definition</strong> - The home of a custom function: a reusable mini-circuit you build once and then call from anywhere, instead of rebuilding the same thing over and over.</li>
+<li><strong>Function Entry</strong> - The starting point inside a function, where running begins when the function is called.</li>
+<li><strong>Function Input</strong> - A doorway that brings values into a function when it is called.</li>
+<li><strong>Function Call</strong> - Runs one of your custom functions, handing it values and getting the results back.</li>
+<li><strong>Function Output</strong> - The exit door of a function: it sends the function's results back to whatever called it.</li>
+</ul>
+
+<h3>Math</h3>
+<ul class="bricks">
+<li><strong>Add</strong> - Adds two numbers together. It can also add other kinds of values, like positions.</li>
+<li><strong>Subtract</strong> - Takes the second number away from the first.</li>
+<li><strong>Multiply</strong> - Multiplies two numbers together.</li>
+<li><strong>Divide</strong> - Divides the first number by the second.</li>
+<li><strong>Negate</strong> - Flips a number's sign: positive becomes negative, and negative becomes positive.</li>
+<li><strong>Modulo</strong> - Gives the leftover after dividing one number by another. Handy for things that wrap around, like clock hands.</li>
+<li><strong>Modulo Floored</strong> - Like Modulo, but the leftover always lands in the same range even when negative numbers are involved.</li>
+<li><strong>Pow</strong> - Raises a number to a power, like squaring it (times itself) or cubing it.</li>
+<li><strong>Random</strong> - Gives a random number somewhere between a lowest and highest value you set.</li>
+</ul>
+
+<h3>Math - Rounding &amp; Limits</h3>
+<ul class="bricks">
+<li><strong>Floor</strong> - Rounds a number down to the whole number below it.</li>
+<li><strong>Ceil</strong> - Rounds a number up to the whole number above it. Short for ceiling.</li>
+<li><strong>Round</strong> - Rounds a number to the nearest whole number.</li>
+<li><strong>Abs</strong> - The size of a number with its sign removed: how far it is from zero.</li>
+<li><strong>Sign</strong> - Tells you whether a number is positive, negative, or zero.</li>
+<li><strong>Min</strong> - Gives you the smaller of two numbers.</li>
+<li><strong>Max</strong> - Gives you the bigger of two numbers.</li>
+<li><strong>Clamp</strong> - Keeps a number inside a range you set, trimming anything that tries to go past either end.</li>
+</ul>
+
+<h3>Math - Advanced</h3>
+<ul class="bricks">
+<li><strong>Sqrt</strong> - The square root of a number: the value that, times itself, gives your number back.</li>
+<li><strong>e^x</strong> - Raises the special number e (about 2.718) to the power you give. Used in growth and decay math.</li>
+<li><strong>Ln</strong> - The natural logarithm of a number, the reverse of e^x.</li>
+<li><strong>Log</strong> - The logarithm of a number, in a base you choose.</li>
+<li><strong>Blend</strong> - Mixes between two values by an amount you set: 0 gives the first value, 1 gives the second, and anything in between gives a mix.</li>
+<li><strong>Remap</strong> - Converts a number from one range into another. For example, turning a 0-to-1 value into a 0-to-100 value.</li>
+<li><strong>Easing</strong> - Blends between two values following an easing curve, so the change speeds up or slows down gently instead of moving at one steady rate.</li>
+</ul>
+
+<h3>Math - Trigonometry</h3>
+<p>Trigonometry is the math of angles and triangles. Most of these take an angle, or give one back.</p>
+<ul class="bricks">
+<li><strong>Degrees To Radians</strong> - Converts an angle measured in degrees into radians, the other common way of measuring angles.</li>
+<li><strong>Radians To Degrees</strong> - Converts an angle measured in radians back into degrees.</li>
+<li><strong>Sin</strong> - The sine of an angle, a wave-like value between -1 and 1.</li>
+<li><strong>Cos</strong> - The cosine of an angle, a wave-like value between -1 and 1.</li>
+<li><strong>Tan</strong> - The tangent of an angle.</li>
+<li><strong>Asin</strong> - The reverse of Sin: give it a number, and it gives back the angle whose sine that is.</li>
+<li><strong>Acos</strong> - The reverse of Cos: gives back the angle whose cosine is the number you give.</li>
+<li><strong>Atan</strong> - The reverse of Tan: gives back the angle whose tangent is the number you give.</li>
+<li><strong>Atan2</strong> - Gives the angle pointing toward a spot, from two values: how far over and how far up it is. Perfect for aiming things.</li>
+<li><strong>Sinh</strong> - The hyperbolic sine of a number, a curve function that shows up in some physics and engineering formulas.</li>
+<li><strong>Cosh</strong> - The hyperbolic cosine of a number, a curve function used in advanced math.</li>
+<li><strong>Tanh</strong> - The hyperbolic tangent of a number, a curve function used in advanced math.</li>
+<li><strong>Asinh</strong> - The reverse of Sinh.</li>
+<li><strong>Acosh</strong> - The reverse of Cosh.</li>
+<li><strong>Atanh</strong> - The reverse of Tanh.</li>
+</ul>
+
+<h3>Math - Vectors</h3>
+<p>A vector is three numbers bundled together (called X, Y, and Z). Vectors usually stand for a position in the world, or a direction with a length.</p>
+<ul class="bricks">
+<li><strong>Make Vector</strong> - Builds a vector out of three separate numbers.</li>
+<li><strong>Split Vector</strong> - Breaks a vector back into its three separate numbers.</li>
+<li><strong>Scale</strong> - Stretches or shrinks a vector by a number you give, keeping its direction.</li>
+<li><strong>Magnitude</strong> - The length of a vector: how big it is overall.</li>
+<li><strong>Magnitude Squared</strong> - The length of a vector, squared. Builders use it as a faster stand-in when they only need to compare lengths.</li>
+<li><strong>Distance</strong> - How far apart two points are.</li>
+<li><strong>Distance Squared</strong> - The distance between two points, squared. A faster stand-in when you only need to compare distances.</li>
+<li><strong>Normalize</strong> - Shrinks a vector down to length 1 while keeping its direction, giving you a pure direction with no size attached.</li>
+<li><strong>Dot Product</strong> - A number that tells you how much two directions line up: pointing the same way gives a big number, at right angles gives zero, opposite ways gives a negative.</li>
+<li><strong>Cross Product</strong> - Gives a new vector pointing at right angles to both of the two vectors you feed in.</li>
+</ul>
+
+<h3>Math - Rotations</h3>
+<p>These work with rotations: which way something faces, and turning things around. A quaternion is a way of storing a rotation that turns very smoothly, without the flips and hiccups simpler angles can have.</p>
+<ul class="bricks">
+<li><strong>Make Rotation</strong> - Builds a rotation out of three angles: pitch (tilt up/down), yaw (turn left/right), and roll (lean sideways).</li>
+<li><strong>Split Rotation</strong> - Breaks a rotation back into its three separate angles.</li>
+<li><strong>Make Quaternion</strong> - Builds a quaternion rotation out of four numbers. What you see is all it has; this brick has no hidden extras.</li>
+<li><strong>Split Quaternion</strong> - Breaks a quaternion back into its four separate numbers.</li>
+<li><strong>Angle Between Quaternions</strong> - How far apart two rotations are, measured as an angle.</li>
+<li><strong>Direction to Quaternion</strong> - Builds a rotation that faces along a direction you give.</li>
+<li><strong>Invert Quaternion</strong> - Flips a rotation around, giving you the rotation that undoes it.</li>
+<li><strong>Quaternion Between Vectors</strong> - The rotation that would turn one direction into another.</li>
+<li><strong>Quaternion Dot Product</strong> - A number that tells you how similar two rotations are.</li>
+<li><strong>Quaternion from Axis and Angle</strong> - Builds a rotation that spins around an axis you pick, by an angle you pick.</li>
+<li><strong>Quaternion Slerp</strong> - Smoothly blends between two rotations, partway or all the way across. Its rotation inputs also hide individual number pins inside them, which you can reveal by shift-clicking the brick with the wire tool.</li>
+<li><strong>Quaternion to Axis and Angle</strong> - Breaks a rotation down into the axis it spins around and how far it spins.</li>
+<li><strong>Quaternion to Direction</strong> - Gives the direction a rotation is facing. Builders use it to push things in the direction they face.</li>
+<li><strong>Rotate Vector</strong> - Turns a vector by a rotation, so it points the new way.</li>
+</ul>
+
+<h3>Math - Colors</h3>
+<ul class="bricks">
+<li><strong>Make Color</strong> - Builds a color out of red, green, and blue amounts, plus an optional see-through amount.</li>
+<li><strong>Split Color</strong> - Breaks a color back into its red, green, blue, and see-through amounts.</li>
+<li><strong>Blend Colors</strong> - Mixes two colors together by an amount you set.</li>
+<li><strong>Color to Hex</strong> - Writes a color out as a hex code, the short text form used on web pages, like #FF8800.</li>
+<li><strong>Convert Color</strong> - Converts a color from one format to another.</li>
+<li><strong>Make Color from Hex</strong> - Builds a color from a hex code, like #FF8800.</li>
+<li><strong>Make Color from sRGB</strong> - Builds a color from red, green, and blue numbers in the 0-to-255 range, the kind most color pickers show.</li>
+<li><strong>Split Color to sRGB</strong> - Breaks a color into red, green, and blue numbers in the 0-to-255 range.</li>
+</ul>
+
+<h3>Bitwise</h3>
+<p>These work on whole numbers at the level of bits: the tiny on/off switches computers store numbers as. Most beginners can skip this group until they need it.</p>
+<ul class="bricks">
+<li><strong>NOT (Bitwise)</strong> - Flips every bit inside a whole number: every on becomes off and every off becomes on.</li>
+<li><strong>AND (Bitwise)</strong> - Combines two whole numbers bit by bit, keeping only the bits that are on in both.</li>
+<li><strong>OR (Bitwise)</strong> - Combines two whole numbers bit by bit, keeping the bits that are on in either one.</li>
+<li><strong>XOR (Bitwise)</strong> - Combines two whole numbers bit by bit, keeping the bits that are on in exactly one of them.</li>
+<li><strong>NAND (Bitwise)</strong> - The bit-by-bit opposite of AND (Bitwise).</li>
+<li><strong>NOR (Bitwise)</strong> - The bit-by-bit opposite of OR (Bitwise).</li>
+<li><strong>Bit Count</strong> - Counts how many bits are switched on inside a whole number.</li>
+<li><strong>Shift Left (Bitwise)</strong> - Slides all the bits in a whole number to the left, which multiplies the number by powers of two.</li>
+<li><strong>Shift Right (Arithmetic)</strong> - Slides the bits to the right while keeping the number's sign, which roughly divides it by powers of two.</li>
+<li><strong>Shift Right (Logical)</strong> - Slides the bits to the right and fills the empty spots with zeros.</li>
+</ul>
+</section>
+
+<section id="data">
+<h2>Wires - Data <span class="count">(72 bricks)</span></h2>
+<p>Storage and text: boxes that remember values, lists, dictionaries, working with words, changing values from one kind to another, and pointers to things in the game.</p>
+
+<h3>Variables</h3>
+<ul class="bricks">
+<li><strong>Variable</strong> - A named box that stores a value - a number, a piece of text, a yes/no answer, and more - so the rest of your circuit can use it later.</li>
+<li><strong>Set Variable</strong> - Writes a new value into a Variable when it gets a trigger.</li>
+<li><strong>Increment Variable</strong> - Adds an amount to the number stored in a Variable when it gets a trigger.</li>
+<li><strong>Get Variable</strong> - Reads the value currently stored in a Variable.</li>
+</ul>
+
+<h3>Arrays</h3>
+<p>An array is a list of values kept in order, like a row of numbered slots. These bricks build, change, search, and sort lists.</p>
+<ul class="bricks">
+<li><strong>Array Variable</strong> - A box that stores a whole list of values in order.</li>
+<li><strong>Clear Array</strong> - Empties a list, removing every item in it.</li>
+<li><strong>Copy Array</strong> - Makes a copy of a list, so you can change the copy without touching the original.</li>
+<li><strong>Fill Array</strong> - Fills a list with copies of one value.</li>
+<li><strong>Resize Array</strong> - Makes a list longer or shorter.</li>
+<li><strong>Get Array Element</strong> - Reads the item at a position in a list, and tells you if that position was past the end of the list.</li>
+<li><strong>Set Array Element</strong> - Writes a value into a position in a list.</li>
+<li><strong>Get Array Length</strong> - Tells you how many items are in a list.</li>
+<li><strong>Find Array Element</strong> - Searches a list for a value and tells you the position where it sits.</li>
+<li><strong>Insert Array Element</strong> - Slips a new item into a list at a position you choose, shuffling the rest along to make room.</li>
+<li><strong>Remove Array Element</strong> - Takes the item at a position out of a list.</li>
+<li><strong>Push to Array</strong> - Adds an item to the end of a list.</li>
+<li><strong>Pop from Array</strong> - Takes the last item off the end of a list and gives it to you.</li>
+<li><strong>Swap Array Elements</strong> - Trades the positions of two items in a list.</li>
+<li><strong>Append Array</strong> - Sticks one whole list onto the end of another.</li>
+<li><strong>Join Array</strong> - Turns a list into a single piece of text, with an optional separator between the items, like commas.</li>
+<li><strong>Slice Array</strong> - Copies a stretch of items out of one list into another, and tells you if you asked for more items than there are.</li>
+<li><strong>Reverse Array</strong> - Flips a list back to front.</li>
+<li><strong>Shuffle Array</strong> - Mixes a list into a random order.</li>
+<li><strong>Sort Array</strong> - Puts a list in order, smallest to biggest.</li>
+<li><strong>Sort Arrays Together</strong> - Sorts one list, and moves the matching items in other lists along with it, so rows of related information stay lined up.</li>
+<li><strong>Array Maximum</strong> - The biggest value in a list.</li>
+<li><strong>Array Minimum</strong> - The smallest value in a list.</li>
+<li><strong>Average Array</strong> - The average of all the numbers in a list.</li>
+<li><strong>Sum Array</strong> - All the numbers in a list added together into one total.</li>
+</ul>
+
+<h3>Maps</h3>
+<p>A map is a dictionary: instead of numbered slots, you store values under names (called keys) and look them up by name later.</p>
+<ul class="bricks">
+<li><strong>Map Variable</strong> - A box that stores a dictionary of name-and-value pairs.</li>
+<li><strong>Clear Map</strong> - Empties a dictionary, removing every entry.</li>
+<li><strong>Copy Map</strong> - Makes a copy of a dictionary.</li>
+<li><strong>Get Map Element</strong> - Looks up the value stored under a name in a dictionary.</li>
+<li><strong>Set Map Element</strong> - Stores a value under a name in a dictionary.</li>
+<li><strong>Remove Map Element</strong> - Removes the entry stored under a name.</li>
+<li><strong>Has Map Element</strong> - Checks whether a dictionary has an entry under a name.</li>
+<li><strong>Get Map Keys</strong> - Gives you a list of all the names stored in a dictionary.</li>
+<li><strong>Get Map Values</strong> - Gives you a list of all the values stored in a dictionary.</li>
+<li><strong>Get Map Length</strong> - Tells you how many entries are in a dictionary.</li>
+</ul>
+
+<h3>Strings</h3>
+<p>A string is a piece of text, like a name or a message. These bricks build, search, and change text.</p>
+<ul class="bricks">
+<li><strong>Append String</strong> - Sticks one piece of text onto the end of another.</li>
+<li><strong>Format String</strong> - Builds a piece of text from a template, filling in the blanks with values you give it. Handy for messages like "Player 1 scored 50 points".</li>
+<li><strong>Format Date as String</strong> - Turns a date and time into a readable piece of text.</li>
+<li><strong>Get String Length</strong> - Tells you how many characters are in a piece of text.</li>
+<li><strong>Find in String</strong> - Finds where one piece of text appears inside another, and tells you the position.</li>
+<li><strong>String Contains</strong> - Checks whether one piece of text appears anywhere inside another.</li>
+<li><strong>String Starts With</strong> - Checks whether a piece of text begins with certain characters.</li>
+<li><strong>String Ends With</strong> - Checks whether a piece of text ends with certain characters.</li>
+<li><strong>Get Substring</strong> - Cuts a smaller piece out of a text, starting at a position you choose and going for a length you choose.</li>
+<li><strong>Replace in String</strong> - Swaps one piece of text inside another for something else, everywhere it appears.</li>
+<li><strong>Split String</strong> - Breaks a piece of text into a list, cutting wherever a separator you choose appears.</li>
+<li><strong>Trim String</strong> - Removes spaces from the start and end of a piece of text.</li>
+<li><strong>String to Lower</strong> - Converts a piece of text to all lowercase letters.</li>
+<li><strong>String to Upper</strong> - Converts a piece of text to ALL UPPERCASE letters.</li>
+<li><strong>Codepoint to String</strong> - Turns a character's number code into that character as text.</li>
+<li><strong>String to Codepoint</strong> - Gives you the number code of a character in a piece of text.</li>
+<li><strong>String to Int</strong> - Reads a whole number out of a piece of text, turning "42" into the number 42.</li>
+<li><strong>String to Number</strong> - Reads a number, decimals included, out of a piece of text.</li>
+</ul>
+
+<h3>Conversion</h3>
+<ul class="bricks">
+<li><strong>Convert</strong> - Changes a value from one kind to another, for example turning a number into text.</li>
+<li><strong>Enum to Integer</strong> - Turns a named choice - one option picked from a fixed list of options - into the number that stands for it.</li>
+<li><strong>Integer to Enum</strong> - Turns a number back into the named choice it stands for.</li>
+<li><strong>Get Value Type</strong> - Tells you what kind of value is travelling on a wire: a number, text, a yes/no answer, and so on.</li>
+</ul>
+
+<h3>References</h3>
+<p>A reference is a pointer: it names one specific thing in the game so other bricks can use it.</p>
+<ul class="bricks">
+<li><strong>Audio Reference</strong> - Points to one specific sound, so other bricks can play it.</li>
+<li><strong>Brick Asset Reference</strong> - Points to one specific brick design, so other bricks can use it.</li>
+<li><strong>Entity Type Reference</strong> - Points to a kind of entity (the moving, living things in the world, like players and bots).</li>
+<li><strong>Font Reference</strong> - Points to one specific text font, so other bricks can display text in it.</li>
+<li><strong>Get Pickup for Item</strong> - Finds the pickup that matches an item: the version of the item that lies in the world waiting for a player to grab it.</li>
+<li><strong>Item Reference</strong> - Points to one specific item, so other bricks can give it, show it, or check for it.</li>
+<li><strong>One Shot Audio Reference</strong> - Points to one specific one-shot sound effect, so other bricks can play it.</li>
+<li><strong>Pickup Reference</strong> - Points to one specific pickup: an item placed in the world for players to grab.</li>
+<li><strong>Projectile Reference</strong> - Points to a kind of projectile: the things that cannons and weapons fire.</li>
+<li><strong>Weapon Resource Reference</strong> - Points to one specific weapon resource, so other bricks can use it.</li>
+<li><strong>Wheel Engine Audio Reference</strong> - Points to the set of sounds a vehicle engine makes.</li>
+</ul>
+</section>
+
+<section id="gameplay">
+<h2>Wires - Gameplay <span class="count">(148 bricks)</span></h2>
+<p>These bricks connect your circuits to the game itself: things that happen in the world, players, teams, scores, health, movement, messages, and effects.</p>
+
+<h3>Events</h3>
+<p>Events are starting points: each one fires a trigger when its moment happens, so the rest of your circuit can react.</p>
+<ul class="bricks">
+<li><strong>Load Event</strong> - Fires once when the build loads. Perfect for setting things up at the very start.</li>
+<li><strong>Round Start Event</strong> - Fires when a round begins.</li>
+<li><strong>Round End Event</strong> - Fires when a round ends.</li>
+<li><strong>Player Wins</strong> - Fires when a player wins the round.</li>
+<li><strong>Team Wins</strong> - Fires when a team wins the round.</li>
+<li><strong>Chat Command Event</strong> - Fires when a player types a chat command that you choose.</li>
+<li><strong>Player Damaged Event</strong> - Fires when a player takes damage.</li>
+<li><strong>Player Died Event</strong> - Fires when a player dies.</li>
+<li><strong>Player Fired Weapon Event</strong> - Fires when a player fires a weapon.</li>
+<li><strong>Player Joined Event</strong> - Fires when a player joins the server.</li>
+<li><strong>Player Left Event</strong> - Fires when a player leaves the server.</li>
+<li><strong>Player Joined Team Event</strong> - Fires when a player joins a team.</li>
+<li><strong>Player Left Team Event</strong> - Fires when a player leaves a team.</li>
+<li><strong>Player Spawned Event</strong> - Fires when a player appears in the world.</li>
+<li><strong>Global Custom Event</strong> - Listens for a custom signal, with a name you make up, that anyone in the game can send.</li>
+<li><strong>Send Global Custom Event</strong> - Sends a custom signal that every Global Custom Event with the same name will hear.</li>
+<li><strong>Personal Custom Event</strong> - Listens for a custom signal sent to one specific player.</li>
+<li><strong>Send Personal Custom Event</strong> - Sends a custom signal to one specific player.</li>
+</ul>
+
+<h3>Zones</h3>
+<p>Zones are invisible trigger areas made by the 2x2f Zone Projector brick (in Mechanics). These gates react when things enter or leave a zone, or tell you what is inside one.</p>
+<ul class="bricks">
+<li><strong>Brick Changed in Zone Event</strong> - Fires when a brick inside a zone is changed.</li>
+<li><strong>Brick Removed from Zone Event</strong> - Fires when a brick is removed from inside a zone.</li>
+<li><strong>Entity Entered Zone Event</strong> - Fires when an entity (a moving thing in the world) enters a zone.</li>
+<li><strong>Entity Left Zone Event</strong> - Fires when an entity leaves a zone.</li>
+<li><strong>Get Entities in Zone</strong> - Gives you a list of everything inside a zone right now.</li>
+<li><strong>Player Entered Zone Event</strong> - Fires when a player steps into a zone.</li>
+<li><strong>Player Left Zone Event</strong> - Fires when a player leaves a zone.</li>
+<li><strong>Get Players in Zone</strong> - Gives you a list of the players inside a zone right now.</li>
+<li><strong>Projectile Entered Zone Event</strong> - Fires when a projectile flies into a zone.</li>
+<li><strong>Projectile Left Zone Event</strong> - Fires when a projectile leaves a zone.</li>
+</ul>
+
+<h3>Players</h3>
+<ul class="bricks">
+<li><strong>Get Player (Temporary)</strong> - Gets hold of a player for quick, short-term use, for example the player who just triggered something.</li>
+<li><strong>Get Player (Persisted)</strong> - Gets hold of a player in a way that stays saved, so it still works later, even across sessions.</li>
+<li><strong>Find Player by Name</strong> - Looks up a player by their name.</li>
+<li><strong>Fill Array from Players</strong> - Fills a list with every player in the game.</li>
+<li><strong>Get User Display Name</strong> - A player's display name: the name shown in the game.</li>
+<li><strong>Get User Name</strong> - A player's account username.</li>
+<li><strong>Get User Id</strong> - A player's unique account ID number.</li>
+<li><strong>Has Permission</strong> - Checks whether a player has a given permission on the server.</li>
+<li><strong>Has Role</strong> - Checks whether a player has a given role.</li>
+<li><strong>Is Trusted By Brick Owner</strong> - Checks whether the owner of a brick trusts a player, meaning the player is allowed to interact with that owner's things.</li>
+<li><strong>Set Character Team Permission</strong> - Sets a team-related permission for a player's character.</li>
+<li><strong>Get Aim</strong> - Tells you where a player is aiming.</li>
+<li><strong>Get Inputs</strong> - Takes a one-time snapshot of the keys and buttons a player is pressing right now.</li>
+<li><strong>Get Player Scale</strong> - Tells you how big a player's character is.</li>
+<li><strong>Set Player Scale</strong> - Changes how big a player's character is.</li>
+<li><strong>Force Respawn Player</strong> - Makes a player respawn right away.</li>
+<li><strong>Set Can Respawn</strong> - Chooses whether a player is allowed to respawn.</li>
+</ul>
+
+<h3>Teams &amp; Scores</h3>
+<ul class="bricks">
+<li><strong>Fill Array from Team Members</strong> - Fills a list with every member of a team.</li>
+<li><strong>Get Player Team</strong> - Tells you which team a player is on.</li>
+<li><strong>Get Team By Name</strong> - Looks up a team by its name.</li>
+<li><strong>Get Team Name</strong> - Tells you the name of a team.</li>
+<li><strong>Is Builder Team</strong> - Checks whether a team is the builder team.</li>
+<li><strong>Is Unaffiliated Team</strong> - Checks whether a team is the unaffiliated team: the "no team" team.</li>
+<li><strong>Set Player Team</strong> - Puts a player onto a team.</li>
+<li><strong>Set Player Team Pinned</strong> - Sets whether a player's team assignment is pinned, so it stays put.</li>
+<li><strong>Get Current Round</strong> - Tells you the current round the game is on.</li>
+<li><strong>Get Leaderboard Value</strong> - Reads a player's score from a leaderboard.</li>
+<li><strong>Set Leaderboard Value</strong> - Sets a player's score on a leaderboard.</li>
+<li><strong>Increment Leaderboard Value</strong> - Adds to a player's score on a leaderboard.</li>
+<li><strong>Get Team Leaderboard Value</strong> - Reads a team's score from a leaderboard.</li>
+<li><strong>Set Team Leaderboard Value</strong> - Sets a team's score on a leaderboard.</li>
+<li><strong>Increment Team Leaderboard Value</strong> - Adds to a team's score on a leaderboard.</li>
+</ul>
+
+<h3>Inventory</h3>
+<ul class="bricks">
+<li><strong>Add Character Inventory Brick</strong> - Gives a player a brick in their inventory.</li>
+<li><strong>Add Character Inventory Entity</strong> - Adds an entity to a player's inventory.</li>
+<li><strong>Add Character Inventory Entry</strong> - Adds an entry to a player's inventory.</li>
+<li><strong>Add Character Inventory Item</strong> - Gives a player an item in their inventory.</li>
+<li><strong>Add Character Inventory Item (Advanced)</strong> - Gives a player an item in their inventory, with extra options.</li>
+<li><strong>Get Character Inventory Entry</strong> - Reads an entry from a player's inventory.</li>
+<li><strong>Get Current Inventory Slot</strong> - Tells you which inventory slot a player currently has selected.</li>
+<li><strong>Set Character Inventory Brick</strong> - Sets a brick into a slot of a player's inventory.</li>
+<li><strong>Set Character Inventory Entity</strong> - Sets an entity into a slot of a player's inventory.</li>
+<li><strong>Set Character Inventory Entry</strong> - Sets an entry into a slot of a player's inventory.</li>
+<li><strong>Set Character Inventory Item</strong> - Sets an item into a slot of a player's inventory.</li>
+<li><strong>Set Character Inventory Item (Advanced)</strong> - Sets an item into a slot of a player's inventory, with extra options.</li>
+</ul>
+
+<h3>Health &amp; Ammo</h3>
+<ul class="bricks">
+<li><strong>Get Player Damage</strong> - Reads a player's damage value.</li>
+<li><strong>Set Player Damage</strong> - Sets a player's damage value.</li>
+<li><strong>Inc Player Damage</strong> - Adds to a player's damage value.</li>
+<li><strong>Get Player Ammo</strong> - Tells you how much ammo a player has.</li>
+<li><strong>Set Player Ammo</strong> - Sets how much ammo a player has.</li>
+<li><strong>Grant Player Ammo</strong> - Gives a player more ammo.</li>
+<li><strong>Get Weapon Chamber Ammo</strong> - Tells you how much ammo is loaded in the chamber of a player's weapon.</li>
+<li><strong>Set Weapon Chamber Ammo</strong> - Sets the ammo loaded in a weapon's chamber.</li>
+<li><strong>Inc Weapon Chamber Ammo</strong> - Adds to the ammo loaded in a weapon's chamber.</li>
+</ul>
+
+<h3>Entity Movement</h3>
+<p>An entity is any moving thing in the world: a player, a bot, a vehicle, a spawned object. These bricks move entities around and read how they are moving. Speeds and pushes here use the world's fixed directions, not the direction the entity happens to face.</p>
+<ul class="bricks">
+<li><strong>Get Location of Entity</strong> - Tells you where a thing is in the world.</li>
+<li><strong>Set Location of Entity</strong> - Moves a thing to a position you give.</li>
+<li><strong>Get Rotation of Entity</strong> - Tells you which way a thing is facing.</li>
+<li><strong>Set Rotation of Entity</strong> - Turns a thing to face a rotation you give.</li>
+<li><strong>Get Location and Rotation of Entity</strong> - Tells you where a thing is and which way it faces, in one go.</li>
+<li><strong>Set Location and Rotation of Entity</strong> - Moves and turns a thing in one go.</li>
+<li><strong>Get Own Location and Rotation</strong> - Tells you where the brick running this circuit is, and which way it faces.</li>
+<li><strong>Add Location and Rotation to Entity</strong> - Nudges a thing by adding an offset to where it is and how it is turned.</li>
+<li><strong>Teleport Entity</strong> - Instantly moves a thing somewhere else.</li>
+<li><strong>Relative Teleport Entity</strong> - Teleports a thing by an offset from where it is right now.</li>
+<li><strong>Entity Teleport Point</strong> - A destination point used when teleporting entities.</li>
+<li><strong>Get Velocity of Entity</strong> - Tells you how fast a thing is moving, and in which direction.</li>
+<li><strong>Set Velocity of Entity</strong> - Sets how fast a thing moves, and in which direction.</li>
+<li><strong>Add Velocity to Entity</strong> - Adds a push to a thing's movement.</li>
+<li><strong>Get Linear Velocity of Entity</strong> - Tells you how fast a thing is moving in a straight line, not counting any spin.</li>
+<li><strong>Set Linear Velocity of Entity</strong> - Sets a thing's straight-line speed and direction, not counting spin.</li>
+<li><strong>Get Angular Velocity of Entity</strong> - Tells you how fast a thing is spinning.</li>
+<li><strong>Set Angular Velocity of Entity</strong> - Sets how fast a thing spins.</li>
+<li><strong>Get Speed of Entity</strong> - Tells you how fast a thing is moving, as a single number.</li>
+<li><strong>Get Velocity of Entity at Point</strong> - Tells you how fast one specific point on a thing is moving. Handy for spinning things, where different points move at different speeds.</li>
+<li><strong>Set Gravity Direction of Entity</strong> - Changes which way gravity pulls on a thing.</li>
+<li><strong>Is Frozen</strong> - Checks whether a thing is frozen in place.</li>
+<li><strong>Set Entity Frozen</strong> - Freezes a thing in place, or unfreezes it.</li>
+<li><strong>Set Entity Visible</strong> - Shows or hides a thing.</li>
+<li><strong>Set Entity Visible To</strong> - Shows or hides a thing for one specific player, while everyone else sees it normally.</li>
+</ul>
+
+<h3>Entities</h3>
+<ul class="bricks">
+<li><strong>Copy Entity Custom Properties</strong> - Copies all of one thing's custom saved values onto another thing.</li>
+<li><strong>Get Entity Custom Property</strong> - Reads a custom value stored on a thing, under a name you chose.</li>
+<li><strong>Remove Entity Custom Property</strong> - Deletes a custom value stored on a thing.</li>
+<li><strong>Set Entity Custom Property</strong> - Stores a custom value on a thing under a name you choose, so you can read it back later. A great way to give things a memory.</li>
+<li><strong>Get Entity Tag</strong> - Reads the tag (a label) attached to a thing.</li>
+<li><strong>Set Entity Tag</strong> - Sets the tag (a label) on a thing.</li>
+</ul>
+
+<h3>World</h3>
+<ul class="bricks">
+<li><strong>Spawn Prefab</strong> - Brings a saved build (a prefab) into the world.</li>
+<li><strong>Destroy Spawned Prefab</strong> - Removes a prefab that was spawned into the world.</li>
+<li><strong>Destroy Spawned Entity</strong> - Removes a thing that was spawned into the world.</li>
+<li><strong>Get Entity Team</strong> - Tells you which team a thing belongs to.</li>
+<li><strong>Set Entity Team</strong> - Puts a thing onto a team.</li>
+<li><strong>Get Environment Property</strong> - Reads a setting of the world itself, like the time of day.</li>
+<li><strong>Set Environment Property</strong> - Changes a setting of the world itself, like the time of day.</li>
+<li><strong>Read Brick Grid</strong> - Gives you the whole build (called a grid) that a brick belongs to. For example, put it on a vehicle and it hands you the vehicle itself, so your wires can work with the whole thing.</li>
+<li><strong>Whole Grid Interaction</strong> - Fires when a player interacts with a whole build at once, rather than one single brick.</li>
+<li><strong>Whole Grid Targeted Event</strong> - Fires when a player targets a whole build at once.</li>
+<li><strong>Sweep/Raycast</strong> - Shines an invisible beam from a point, in a direction you choose, and reports what it hits. Like a laser pointer that can tell you what it is pointing at.</li>
+<li><strong>Sweep/Raycast (Advanced)</strong> - The same kind of beam check, with extra options for fine control.</li>
+</ul>
+
+<h3>Bricks &amp; Components</h3>
+<ul class="bricks">
+<li><strong>Get Brick Property</strong> - Reads one of a brick's built-in settings, like whether it is visible or whether things can bump into it.</li>
+<li><strong>Set Brick Property</strong> - Changes one of a brick's built-in settings.</li>
+<li><strong>Add Component</strong> - Adds a component (an extra feature pack, listed in the Components section below) to a brick.</li>
+<li><strong>Get Component</strong> - Gets hold of a component attached to a brick, so you can work with it.</li>
+<li><strong>Remove Component</strong> - Removes a component from a brick.</li>
+<li><strong>Get Component Property</strong> - Reads a setting of a component on a brick.</li>
+<li><strong>Set Component Property</strong> - Changes a setting of a component on a brick.</li>
+</ul>
+
+<h3>Messages</h3>
+<ul class="bricks">
+<li><strong>Broadcast Chat Message</strong> - Sends a chat message to everyone in the game.</li>
+<li><strong>Show Chat Message</strong> - Shows a chat message to one player.</li>
+<li><strong>Broadcast Status Message</strong> - Shows a status message to everyone in the game.</li>
+<li><strong>Show Status Message</strong> - Shows a status message to one player.</li>
+<li><strong>Show Hint</strong> - Shows a short hint message to a player.</li>
+<li><strong>Print to Console</strong> - Writes text to the console. Mostly used while building, to check that your circuit is doing what you expect.</li>
+<li><strong>Display Text</strong> - Shows text on a player's screen as part of the display.</li>
+<li><strong>Show Message Box</strong> - Pops up a message box for a player, with an OK button.</li>
+<li><strong>Show OK/Cancel Box</strong> - Pops up a box with OK and Cancel buttons, and tells you which one the player picked.</li>
+<li><strong>Show Yes/No Box</strong> - Pops up a box with Yes and No buttons, and tells you which one the player picked.</li>
+<li><strong>Show Text Input Box</strong> - Pops up a box where a player can type something, and gives you what they typed.</li>
+</ul>
+
+<h3>Effects</h3>
+<ul class="bricks">
+<li><strong>One Shot Audio</strong> - Plays a sound effect once.</li>
+<li><strong>Play Audio at Entity</strong> - Plays a sound at a thing's location, so it sounds like it is coming from there.</li>
+<li><strong>Play Client Audio</strong> - Plays a sound for one specific player only.</li>
+<li><strong>Play Global Audio</strong> - Plays a sound for everyone in the game.</li>
+<li><strong>Spawn Explosion</strong> - Sets off an explosion.</li>
+<li><strong>Spawn Explosion At</strong> - Sets off an explosion at a position you choose.</li>
+</ul>
+</section>
+
+<section id="components">
+<h2>Components <span class="count">(27 add-ons)</span></h2>
+<p>Components are not bricks you place on their own. They are add-ons you attach to a brick, and each one gives that brick the features of the matching full-size brick or device. Any brick can become a seat, a thruster, a light, and more, just by adding the right component.</p>
+
+<h3>Environment</h3>
+<ul class="bricks">
+<li><strong>Audio</strong> - Adds sound to a brick, so it can play audio out into the world.</li>
+<li><strong>Point Light</strong> - Adds a light that glows in every direction from the brick.</li>
+<li><strong>Spotlight</strong> - Adds a focused beam of light, like a flashlight or a stage light.</li>
+<li><strong>One Shot Audio Player</strong> - Adds a player for one-off sound effects to a brick.</li>
+<li><strong>Text Decal</strong> - Adds text displayed on the brick, like a sign or a label.</li>
+</ul>
+
+<h3>Gameplay</h3>
+<ul class="bricks">
+<li><strong>Bot Spawn</strong> - Makes the brick a place where bots appear.</li>
+<li><strong>Checkpoint</strong> - Makes the brick a checkpoint that records a player's progress.</li>
+<li><strong>Damage</strong> - Makes the brick hurt players who touch it.</li>
+<li><strong>Goal Point</strong> - Makes the brick a goal: reaching it finishes the course.</li>
+<li><strong>Directional Aerodynamic Surface</strong> - Adds a wing surface that makes lift in one chosen direction, for steering flying builds.</li>
+<li><strong>Attached Zone</strong> - Adds a trigger area that is attached to the brick and moves along with it.</li>
+<li><strong>Item Spawn</strong> - Makes the brick spawn an item that players can pick up.</li>
+<li><strong>Prefab Spawn</strong> - Makes the brick able to bring a saved build (a prefab) into the world.</li>
+<li><strong>Projectile Spawner</strong> - Makes the brick shoot projectiles.</li>
+<li><strong>Spawn Point</strong> - Makes the brick a place where players appear.</li>
+</ul>
+
+<h3>Utility</h3>
+<ul class="bricks">
+<li><strong>Brick Property Changer</strong> - Adds controls for changing the brick's own built-in settings through wires.</li>
+<li><strong>Seat</strong> - Turns any brick into a seat that a player can sit in and control things from.</li>
+<li><strong>Gyroscope</strong> - Adds a gyroscope stabilizer to a brick, helping keep builds and vehicles level.</li>
+<li><strong>Teleport Destination</strong> - Marks the brick as a place that things can be teleported to.</li>
+<li><strong>Thruster</strong> - Adds a thruster to a brick, with settings for its force and throttle, so the brick can push itself and whatever it is attached to.</li>
+<li><strong>Weight</strong> - Adds adjustable weight to a brick, for balancing builds and vehicles.</li>
+<li><strong>Read Brick</strong> - Lets a circuit read information from the brick it is attached to.</li>
+</ul>
+
+<h3>Interactive</h3>
+<ul class="bricks">
+<li><strong>Button</strong> - Turns any brick into a button that players can press.</li>
+<li><strong>Interactable</strong> - Makes a brick something players can click or use.</li>
+<li><strong>Switch</strong> - Turns any brick into an on/off switch.</li>
+<li><strong>Target</strong> - Makes a brick react when it is hit, like a shooting target.</li>
+<li><strong>Touch</strong> - Makes a brick react when a player touches it.</li>
+</ul>
+</section>
+
+<footer>
+<p>Every brick in the in-game catalog is listed here: 455 bricks, plus the 27 attachable components. Happy building.</p>
+</footer>
+</div>
+</body>
+</html>
