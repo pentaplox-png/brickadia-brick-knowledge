@@ -330,6 +330,41 @@ Sean's assessment at close: Bungo has "every single brick pretty much down." Per
 ## FINAL PHASE AUTHORIZED (Sean, ~7:14 PM ET)
 Sean directed the end phase, in this order: (1) everything learned this session assigned into the documentation notes; (2) update the Brickadia Wire Logic Documentation space; (3) update the Brickadia Wire Logic Sandbox space from it; (4) update the Gemini NotebookLM notebook "Brickadia Wire Documentation" with the finished documentation as the final home of the best version. This supersedes the earlier "spaces and notebooks only at the very end" hold - the end has arrived.
 
+## Sweep/Raycast (Advanced), exact in-game ports (Sean, in game, 2026-12-16 ~7:59 PM ET)
+Inputs, in the order Sean read them:
+- Exec (exec)
+- Collision Channel (enum)
+- Detect Brick Grids (bool)
+- Detect Players 1 (bool)
+- Detect Players 2 (bool)
+- Detect Players 3 (bool)
+- Detect Players 4 (bool)
+- Detect Physics (bool)
+- Detect Map (bool)
+- Origin (vector, with X, Y, Z)
+- Direction (vector, with X, Y, Z)
+- Distance (float)
+- Radius (float)
+- Relative (bool)
+- Ignore Owning Grid (bool)
+- Ignore Entity (Sean was unsure whether the type is entity or object; he described the port as the light blue one)
+- Additional Ignored Entities (gray port; Sean corrected himself away from calling it an object port, and did not name the exact type)
+
+Sean's side note: Detect Players 1 through 4 correspond to the collision channels that are brick properties.
+
+Outputs, in the order Sean read them:
+- Exec Out
+- Hit (exec)
+- Miss (exec)
+- Hit Location (vector)
+- Hit Normal (vector)
+- Hit Distance (float)
+- Hit Entity (object)
+- Hit Brick (purple port; Sean said he thinks it is a brick)
+- Hit Color (color reference, as Sean described it)
+
+Documentation directive (Sean, 2026-12-16 ~8:01 PM ET): make sure this Sweep/Raycast (Advanced) record is in the documentation; if it is not, update the documentation and then update all the other documentation too, including the notebooks and spaces.
+
 ## Sweep/Raycast (Advanced) - full port read (Sean, in game, Dec 16, 2026, ~8:00 PM ET voice call)
 
 Sean read the advanced sweep brick's ports in full. This is ground truth for the in-game brick and supersedes the Wirescript-only picture in review.md for this brick. The plain Sweep/Raycast was NOT read; its ports remain UNVERIFIED. Which Wirescript function (Sweep / SweepSimple) this brick maps to also remains UNVERIFIED.
@@ -363,3 +398,10 @@ OUTPUTS, in the order Sean read them:
 7. Hit Entity (object).
 8. Hit Brick (brick, purple).
 9. Hit Color (color) - the color of whatever was hit (its paint/material color, per the call discussion).
+
+## Get Angular Velocity of Entity - confirmed working (Sean, in game, Dec 16, 2026, ~8:21 PM ET)
+Sean tested measuring a vehicle's horizontal rotation with Get Angular Velocity of Entity (Entity Movement group) fed by the vehicle reference: it works. The angular velocity comes back as a vector; the Z component is the yaw (horizontal rotation) rate. Units (degrees vs radians per second) NOT confirmed, still open.
+
+## Variable brick, exact outputs (Sean, in main chat, Dec 17, 2026 ~10:35 AM ET)
+The Variable brick has two outputs: Value, and Var Ref. The value stored can be any reference, such as object, bool, enum, etc.
+This corrects the earlier gap in our notes, which had no literal pin layout for the Variable brick itself (only "stores T, internally ref T" from the Wirescript layer). Companion bricks unchanged: Get Variable reads via the reference, Set Variable and Increment Variable write via exec.
