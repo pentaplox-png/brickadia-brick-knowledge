@@ -1,0 +1,331 @@
+# In-Game Ground Truth Notes
+Source: Sean, in the game, reading the catalog and brick ports aloud on the voice call, 2026-12-16 evening. This is the highest authority available - direct in-game observation by Sean. Entries here override model drafts and the Gemini transcriptions where they conflict.
+
+## 2026-12-16, ~6:22 PM ET
+- Physics: Sean confirmed the documentation should include all the Joints, Micro Joints, Wheels and Flight parts. (Consistent with the 455 catalog's Physics 78, and against the notebook chat source's 377 retraction that dropped Physics.)
+- Mechanics: Sean said Mechanics are not too important for this pass. Main ones he named: Gyroscope, Seat Control Splitter.
+- Seat Control Splitter (Mechanics, Control Units) - Sean's in-game read of its outputs:
+  - Forward: float, -1 to 1. W key = forward (positive), S key = back (negative). (Sean first said integer, then corrected himself to float.)
+  - Right: float, -1 to 1. A / D keys. (Sean said the port is "called Right, I think" - name as reported, slight uncertainty in his wording, but see the match note below.)
+  - Up: float, -1 to 1. Space = up (+1), Shift = down (-1).
+  Match note (Bungo, same evening): our documentation space and review.md already list exactly Forward: float (-1..1), Right: float (-1..1), Up: float (-1..1) for the Seat Control Splitter component (Component_Internal_InputSplitter, Wirescript InputReader()), plus Pitch, Yaw, Roll, MouseWheel and the Pressed* button outputs, 12 outputs in total, with GetInputs as the exec gate sampling the same fields. Sean's read CONFIRMS the three axis ports and the float type. His read did not cover Pitch/Yaw/Roll/MouseWheel or the button outputs in this pass.
+
+## 2026-12-16, ~6:24 PM ET - Seat Control Splitter, full in-game output list (Sean, checking the brick in game)
+- Input: Player / Character (Sean: "technically called player or character").
+- Outputs, as displayed in game (the axis names carry the "Input" prefix in game; Sean read the first ones with it and then stopped saying it):
+  1. Input Forward
+  2. Input Right
+  3. Input Up
+  4. Input Pitch
+  5. Yaw
+  6. Roll
+  7. Mouse Wheel
+  8. Pressed Left Mouse
+  9. Pressed Right Mouse
+  10. Use Paint Tool
+  11. Toggle Inventory
+  12. Walk
+- DIFF vs our documentation (Bungo, checked against the Documentation space text the same evening): our 12 outputs are Forward, Right, Up, Pitch, Yaw, Roll, MouseWheel, PressedC, PressedE, PressedQ, PressedLeftMouse, PressedRightMouse. Nine match Sean's list. Three differ each way: ours has PressedC, PressedE, PressedQ (the Wirescript InputReader field names) which do NOT appear in Sean's in-game list; the game instead shows Use Paint Tool, Toggle Inventory, Walk, which our documentation does not list at all.
+- Verdict: CORRECTION NEEDED in the Documentation rebuild. In-game display outputs are the 12 Sean read. PressedC / PressedE / PressedQ stay only as Wirescript field names in the Wirescript subsection. Whether Use Paint Tool / Toggle Inventory / Walk correspond to specific key-press fields is UNVERIFIED - do not map them to keys by guessing.
+- SUPERSEDED same evening, ~6:25 PM ET, by Sean's clarification: the reason the documentation says C, E or Q is that those action outputs ARE the C, E and Q presses respectively (in the order he read the in-game list: Use Paint Tool, Toggle Inventory, Walk). Sean's direction: "we can just leave them as C E or Q." So the documentation keeps PressedC / PressedE / PressedQ; no correction. At most, the rebuild may note the in-game action labels alongside. The UNVERIFIED flag above is resolved by Sean's statement.
+
+## 2026-12-16, ~6:27 PM ET - Vehicle Engine, inputs (Sean, in game, reading the brick)
+Sean read the Engine brick's inputs in order. No types were read in this pass; record names only, types UNVERIFIED. Two short segments were garbled as he read them and are flagged below; the rest is as read.
+1. Enabled
+2. Audio Descriptor
+3. Disabled In World Diagnostics
+4. Enable Mouse Input
+5. Manual Control Mode
+6. Custom Mass
+7. Player
+8. Auto Discover Wheels
+9. Auto Discover Thrusters
+10. Auto Discover Gyroscopes
+11. Auto Discover Aero Surfaces
+12. Manual Steer
+13. Manual Drive
+14. Manual Pitch
+15. Manual Roll
+16. Manual Brake
+17. Mass Distribution
+18. Mass Vertical Offset
+19. Acceleration
+20. Wheel Top Speed
+21. Torque
+22. Braking Torque Multiplier
+23. Steer Power Multiplier
+24. Steer Limit Angle
+25. Damping Multiplier
+26. Wheel Friction Multiplier
+27. Center of Steering
+28. Steer Target Interpolation
+29. Steer Limit Speed Falloff
+30. Tank Steering
+31. Tank Steer Speed Multiplier
+32. Auto Right
+33. Handling Mode
+34. Air Braking
+35. Lift Strength Multiplier
+36. Thrust Multiplier
+37. Flight Top Speed
+38. Automatic Glide Trim
+39. Fly By Wire
+40. Glide Trim Strength
+41. Glide Trim Speed
+42. Physical Roll Damping
+43. Physical Pitch Damping
+44. Physical Yaw Damping
+45. Roll Input To Roll
+46. Roll Input To Yaw
+47. Yaw Input To Roll
+48. Yaw Input To Yaw
+49. Arcade Roll Rate
+50. Arcade Pitch Rate
+51. Arcade Yaw Rate
+52. Arcade Response Time Turn [as read; wording slightly uncertain]
+53. Arcade Air Grip Response Time
+54. Arcade Maximum Lateral Acceleration
+55. Arcade Minimum Control Speed
+56. Arcade Full Control Speed
+57. Water Drive Force
+58. Water Steering Force
+(Items 42-48 corrected by Sean's clean re-read at ~6:28 PM ET, see the double-check note below. Total input count is therefore 58, not 57.)
+Note: our documentation had NO verified Engine ports before this read (catalog-review.md counted Vehicle Engine as group coverage only). This list is the first ground-truth record for the brick. Nature of the list, clarified by Sean ~6:29 PM ET: these are ALL the inputs or properties of the Engine, and every one of them can be controlled either way - through the component's properties menu with the Applicator tool, or by wires. So the list is both the property set and the wire-controllable input set; there is no separate hidden set.
+
+Double-check pass (Sean asked Bungo to find his mistakes in the read, ~6:28 PM ET): Bungo searched the web for an authoritative Engine property list and found NONE - no wiki, Wirescript or changelog source publishes it. The following are pattern inferences from Sean's own read, NOT verified corrections:
+- Items 42-44, the segment Sean stumbled over ("Physical roll pitch. Damping... sorry"): the parallel set is almost certainly Physical Roll Damping / Physical Pitch Damping / Physical Yaw Damping, one per axis. Item 43 as recorded ("Physical Roll Pitch Damping") is the conflation of the pitch and yaw entries. INFERENCE, pending Sean's in-game confirmation.
+- Item 51 "Arcade Response Time Turn": word order likely scrambled; compare item 52 "Arcade Air Grip Response Time". Probable name: Arcade Turn Response Time. INFERENCE.
+- Item 3 "Disabled In World Diagnostics": every other toggle in the list is a verb form (Enabled, Enable Mouse Input); probable name: Disable In-World Diagnostics. INFERENCE, low stakes.
+- Items 45-47 (Roll Input To Yaw / Roll Input To Roll / Yaw Input To Yaw): Sean stumbled at the start of this group too. The three names as recorded are plausible, but a symmetric mapping set might also include Yaw Input To Roll, which he did not read. Do NOT add it on inference; flagged only so Sean can glance at that group in game.
+Everything else in the list reads clean and internally consistent.
+RESOLVED ~6:28 PM ET: Sean re-read the tangled segment cleanly. Damping set confirmed as inferred: Physical Roll Damping / Physical Pitch Damping / Physical Yaw Damping. Input mapping set confirmed as FOUR entries and includes Yaw Input To Roll, in this order: Roll Input To Roll, Roll Input To Yaw, Yaw Input To Roll, Yaw Input To Yaw. The numbered list above is corrected and the total is 58 inputs. Still open from the double-check: item 52's name (Arcade Response Time Turn vs Arcade Turn Response Time) and item 3's name (Disabled vs Disable In-World Diagnostics), both still inference only.
+
+## 2026-12-16, ~6:30 PM ET - Vehicle Engine, outputs (Sean, in game)
+Three outputs, as Sean described them:
+1. Control Drive & Steer - connects the Engine to explicit wheel, thruster, gyroscope and aerodynamic surface endpoints.
+2. Stalling - true when the vehicle has lost at least 25% of its aggregate available lift to aerodynamic stall. (Bool by Sean's description; he stated the 25% threshold explicitly.)
+3. Speed - the vehicle's current linear speed at this Engine. (Numeric speed value; exact type not stated by Sean, UNVERIFIED.)
+That completes the Engine record for this pass: 58 inputs/properties (both Applicator-menu and wire controllable) plus these 3 outputs.
+
+## 2026-12-16, ~6:33 PM ET - Quaternion Slerp, actual in-game brick ports (Sean, in game)
+Sean's correction to the Wirescript-level answer: at a glance the brick looks like 3 inputs (A, B, Alpha), but in game it exposes far more. His read of the brick's ports:
+- Inputs: Input A; Input A.X; Input A.Y; Input A.Z; Input A.W; Input B; Input B.X; Input B.Y; Input B.Z; Input B.W; Alpha. (11 inputs total as read.)
+- Output: Output.
+So each quat input exists both as a whole-quat port (Input A, Input B) AND as four individual component pins (X/Y/Z/W). Wirescript signature Slerp(a: quat, b: quat, alpha: float) -> quat is the logical level only; the brick's real port list is the one above.
+Visibility mechanic, clarified by Sean ~6:33 PM ET: the brick physically SHOWS only three ports (the whole-value inputs). The component pins are hidden inside the brick; with the wire tool equipped, shift-clicking the brick brings up the hidden ports, and they still connect normally. (Sean's wording was "I think you can" on the shift-click detail; recorded as he stated it.) So: visible ports = A, B, Alpha (+ Output); hidden, wire-tool-revealed ports = A.X/Y/Z/W and B.X/Y/Z/W. The rebuild should document both layers for composite-type bricks, visible and hidden. Names are Sean's ground truth; component pin types are float per the Wirescript quat definition (SplitQuat gives {X, Y, Z, W: float}), Alpha float, Output quat. Pattern to check on other composite-type bricks (vector, rotator, color) in the rebuild: they likely expose component pins the same way, and the Wirescript signature alone understates the port count.
+
+## General mechanic (Sean, ~6:34 PM ET)
+Shift-click hidden ports are NOT a Slerp quirk. Sean: a lot of bricks have this feature - shift-clicking with the wire tool brings up extra functions or extra inputs that are not shown on the brick by default. Rebuild rule: for every brick, the documented port list must cover both the default visible ports and the shift-click hidden ones where they exist; a Wirescript signature alone does not establish the full port list.
+
+## Make Quaternion (Sean, ~6:34 PM ET)
+Explicit exception to the hidden-ports pattern: Make Quaternion has NO extra features or ports hidden inside it. It is just the four component inputs X, Y, Z, W and the single quat output. Wirescript: Quat(x, y, z, w: float) -> quat. Do not document hidden ports for this brick in the rebuild.
+
+## Rotate Vector (Sean, in game, ~6:37 PM ET) - Bungo correction
+Sean tested Bungo on "Rotate to Vector"; Bungo answered with RotationTo (vector, vector -> quat). WRONG brick. Sean's in-game read of the brick he meant, Rotate Vector: inputs are an input quaternion (with X/Y/Z/W component pins) and an input vector (with X/Y/Z component pins), then the output. That is Wirescript v.Rotate(q): (vector, quat) -> vector, output the rotated vector. Catalog note: Rotate Vector and Rotation to Vector (RotationTo) are separate entries in the rotations group; do not conflate them in the rebuild. Also confirms the pattern Sean was describing earlier: a quaternion input port carries its X/Y/Z/W sub-pins with it, and a vector input its X/Y/Z.
+
+## Port color code (Sean, in game, ~6:38 PM ET)
+Sean's observed pattern for wire port colors:
+- Green = integer
+- Cyan / light blue = quaternion
+- Yellow = vector
+- Red = boolean
+- Pink = color
+Recorded as Sean's in-game observation. Note the conflict with Gemini Neon's web draft, which claimed bool red, float light green, string orange as current fact; review.md already flagged those UNVERIFIED for EA3.2. Sean's green = integer differs from that old scheme, so treat the old scheme as superseded unless Sean says otherwise. Float, string, exec, rotator and reference port colors were not covered in this pass; do not fill them in by guessing. On the color type: per the verified Wirescript docs, a color wire carries a color value (linear RGBA); RGB and hex are construction formats (Color / ColorSRGB / ColorHex gates), not separate wire types.
+Port colors, continued (Sean, ~6:38 PM ET):
+- Orange = string
+- Solid blue = object
+- Slightly purplish = brick
+- White = component
+Still not covered in this pass: float, exec, rotator, entity/character/controller reference colors. Do not guess them.
+Port colors, refinement (Sean, ~6:38 PM ET, supersedes the "green = integer" line above):
+- Solid green = number (int or float; Sean: "it can be a float"). So int and float share the solid green port color; there is no separate float color in this pass.
+- Light green = rotation (rotator).
+Remaining unknown after this pass: exec port color and entity/character/controller reference colors. Do not guess them.
+Port colors, final pair (Sean, ~6:39 PM ET, refines the earlier "white = component" line):
+- Exec = plain white.
+- Component = the other near-white, grayish; Sean suggested calling it gray to keep the two apart. (His wording: "I think that's component.")
+So the two whites are: exec white, component gray. Full color list as of this pass: red bool; solid green number (int/float); light green rotator; cyan/light blue quat; yellow vector; orange string; pink color; solid blue object; purplish brick; white exec; gray component. Not observed this pass: entity/character/controller reference port colors.
+
+## Port color code, FINAL consolidated list (Sean, from the top, ~6:40 PM ET)
+This list supersedes all the piecemeal color notes above where they differ:
+- Boolean = red
+- Integer = greenish blue, almost turquoise
+- Float = green
+- Color = pink
+- Vector = yellow
+- Rotation (rotator) = seafoam, light green
+- Quaternion = cyan
+- Object = blue
+- String = orange
+- Brick = purple
+- Component = gray
+- Exec = white (from the confirmed pair in the previous pass, not repeated in this run-through)
+Changes vs the piecemeal version: integer and float have SEPARATE colors (turquoise vs green; the earlier "solid green = number, int or float" is superseded), and integer turquoise sits close to but distinct from quaternion cyan. This is the list the rebuild should use.
+Object / reference clarification (Sean, ~6:42 PM ET): Entity is object. The blue object port is the general reference port: an object reference can be a player, an entity, the vehicle grid, or the brick grid. So the reference colors gap from the color pass is closed - references are blue object ports (the diamond-shaped reference ports noted in the catalog crosscheck are this same object type). Set Rotation of Entity therefore reads: white exec in, blue object (entity) in, seafoam rotation in, white exec out, matching Wirescript SetRotation(entity, rot: rotator).
+Reference tree (Sean, ~6:42 PM ET): the tree goes references -> object, and an object can be a player or a vehicle (also entity and brick grid, per the clarification just before). Object is the parent reference type on the blue port.
+
+## Slice Array, exact in-game ports (Sean, ~6:47 PM ET)
+Inputs, in order: Exec; Array Variable Reference (the target array); Source; Start; Count.
+Outputs: Exec Out; Out Of Bounds (bool).
+Confirms the Wirescript reading (SliceArray(a, src, s, n); arr.slice(source, start, count) -> bool, true if out of bounds) and gives the brick's literal port names, which our documentation did not have. Use these names in the rebuild.
+
+## Get Array Element, exact ports (confirmed by Sean ~6:47 PM ET)
+Inputs: Array Variable Reference; Index (int).
+Outputs: Value (the element, type = the array's element type); Out Of Bounds (bool).
+No exec pins - it is a pure read (Wirescript arr.get(index) -> {Value: T, OutOfBounds: bool}). Bungo stated this layout and Sean confirmed it ("Perfect").
+
+## Insert Array Element, exact ports (confirmed by Sean ~6:48 PM ET)
+Inputs: Exec; Array Variable Reference; Index (int, inserts before this index); Value (the element, type = the array's element type).
+Outputs: Exec Out; Out Of Bounds (bool, true if the index was out of range).
+Wirescript: InsertArrayElement(a, i, x); arr.insert(index, value) -> bool. Bungo stated this layout by analogy with Slice Array and Sean confirmed it ("Perfect").
+
+## Session consolidation, 2026-12-16 evening quiz (Sean testing Bungo against the game)
+Verified correct against Sean's in-game checks, all recorded in this file or the catalog/review files:
+- Make Quaternion: X, Y, Z, W float inputs -> quat output; NO hidden ports (explicit exception).
+- Quaternion Slerp: visible A, B, Alpha inputs -> quat output; hidden component pins A.X/Y/Z/W and B.X/Y/Z/W revealed by shift-click with the wire tool; gate configs Shortest Path and Clamp Alpha (Wirescript).
+- Rotate Vector (NOT RotationTo - Bungo's one miss, corrected by Sean): inputs Input Vector (X/Y/Z pins) and Input Quaternion (X/Y/Z/W pins) -> rotated vector output. Wirescript v.Rotate(q).
+- General rules: composite-type inputs carry their component sub-pins hidden inside the port, revealed by shift-clicking with the wire tool; a lot of bricks have extra shift-click inputs/functions; a Wirescript signature alone does not establish a brick's full port list.
+- Port colors, final: bool red; int turquoise (greenish blue); float green; color pink; vector yellow; rotator seafoam/light green; quat cyan; object blue (the reference type: player, entity, vehicle grid, brick grid); string orange; brick purple; component gray; exec white.
+- Category counts from the 455 catalog, all confirmed by Sean: Trigonometry 15; Math - Vectors 10 (ports per Wirescript: Make Vector 3-in/1-out, Split Vector 1-in/3-out, Scale 2/1, Magnitude 1/1, Magnitude Squared 1/1, Distance 2/1, Distance Squared 2/1, Normalize 1/1, Dot Product 2/1, Cross Product 2/1); Arrays 25; Maps 10; Strings 18 (3 formatting/construction, 5 search/inspection, 6 manipulation, 4 parsing/encoding).
+- Format String: 8 inputs - Format (string) plus A-G (any, each optional) -> string output.
+- Set Rotation of Entity: exec (white) in, object (blue, the entity) in, rotation (seafoam rotator) in, exec out. Wirescript SetRotation(entity, rot: rotator).
+- Slice Array: inputs Exec, Array Variable Reference, Source, Start, Count; outputs Exec Out, Out Of Bounds (bool). Exact names from Sean.
+
+## Seat, inputs/properties and outputs (Sean, in game, ~6:51 PM ET)
+The Seat brick (Mechanics, Seats) - where the player sits and controls things from. Our docs previously had only a one-line catalog entry; this is the first port/property record. Sean read inputs/properties in order:
+1. Allow Nearby Interaction
+2. Hidden Interaction Prompt [segmentation as read: "Hidden interaction. Prompt custom label." - could split differently; flagged]
+3. Custom Label
+4. Exit Offset (with X, Y, Z)
+5. Camera Rotates With Vehicle
+6. Camera Origin
+7. Camera Origin Offset (with X, Y, Z)
+8. Scale With Zoom
+9. Third Person Starting Zoom
+10. Third Person Camera Rotation (with Roll, Pitch, Yaw)
+11. Seat Mode - a NEW property type Sean flagged: the field is pink colored, and he believes it is an enumeration / enum. To be covered later per Sean. (Note: this pink is a property-field color for enums, distinct from the pink color-type wire port.)
+12. Flying Ground Controls (bool) [as read; possibly two separate bools, Flying and Ground Controls - Sean said "the two Booleans flying ground controls and sticky throttle, those are two separate ones", so the pair is this plus Sticky Throttle; segmentation flagged]
+13. Sticky Throttle (bool)
+14. Three more enum inputs, of which only one name survived the read: Air A/D Control. The other two enum names were NOT captured - do not invent them; Sean to re-read.
+15. Invert Flight X (type not stated in the read; likely bool, UNVERIFIED)
+16. Invert Flight Y (same flag)
+17. Allow Held Items In Interactions (bool, INPUT - per Sean's correction)
+Outputs, ONLY two (per Sean's correction): Character (object); Is Occupied (bool).
+Sean first said the last three were outputs, then corrected: Allow Held Items In Interactions is an input; the only outputs are Character and Is Occupied.
+
+## Rigid Bearing, inputs (Sean, in game, ~6:52 PM ET; outputs not yet read at this point)
+Physics joint. Like the other bearings, but it does not allow motion of whatever is attached to it. Sean's premise: the bearing family shares this pattern, so this record is the template for the other bearings.
+Inputs as read:
+- Connect (exec, white)
+- Disconnect (exec, white)
+- Angles Are Percentages (bool)
+- Target Angle (float - Sean first read it as integer, then corrected on his double-check: see the resolution below)
+- Mode (enum): Snap = jumps instantly; Linear = moves at a constant speed; Smooth = eases in. I.e. how the bearing drives to the target angle.
+- Smooth Time (float - Sean first said integer, corrected himself to float)
+- Top Speed (float - same correction)
+RESOLVED (~6:53 PM ET): Sean confirmed after double-checking - none of the bearing bricks explicitly take integers as inputs; they are primarily floats (an integer can still be wired in, the numeric port accepts it, but float is the native type). Target Angle is therefore recorded as float. Sean's wording was "pretty sure", so this carries his confidence level, not absolute certainty.
+Scope clarification (Sean, ~6:53 PM ET): the "primarily floats, not integers" point covers the bricks gone over in the last few minutes of this call - the Seat and the bearing family (property-style bricks). It does NOT rewrite the array gates: Index / Start / Count there are int per the Wirescript signatures and Sean's own Slice Array read earlier this call. Keep both facts; do not generalize the float remark over verified int ports.
+
+## Rigid Bearing, outputs (Sean, ~6:55 PM ET)
+- Welded (bool)
+- At Target (bool)
+- Current Angle (float)
+That completes the Rigid Bearing record for this pass: 7 inputs (Connect exec, Disconnect exec, Angles Are Percentages bool, Target Angle float, Mode enum [Snap/Linear/Smooth], Smooth Time float, Top Speed float) and 3 outputs.
+
+## Rigid Slider, inputs and outputs (Sean, in game, ~6:56 PM ET)
+Slider family per Sean: Slider, Slider Motor, and Rigid Slider (he settled on three types). Only the Rigid was read in full; Sean expects the pattern to carry to the others.
+Inputs (7): Disconnect (exec); Connect (exec); Positions Are Percentages (bool); Target Position (float); Mode (enum, same Snap/Linear/Smooth family as the bearings); Smooth Time (float); Top Speed (float).
+Outputs (3): Welded (bool); At Target (bool); Current Position (float).
+Exact mirror of the Rigid Bearing, with Position in place of Angle.
+
+## NEW port color: Control (Sean, ~6:58 PM ET)
+There is a port color not in the earlier list: a solid royal blue, "the most generic blue color", distinct from the object blue. It carries Control Drive & Steer: an Engine's or a Seat's control output goes INTO this blue port on endpoint bricks (Sean was reading the Aerodynamic Surface when he flagged it). This is the receiving end of the Vehicle Engine's "Control Drive & Steer" output recorded earlier. Recorded as its own type, Control, royal blue; do not conflate with the Object (blue) reference port - the final color list needs both blues kept separate.
+
+## Aerodynamic Surface, inputs (Sean, in game, ~6:59 PM ET; outputs not yet read)
+Physics, Flight. Inputs as read, aside from the Control Drive & Steer input (royal blue Control type, see the Control color note):
+- Enabled (bool)
+- Discoverable (bool)
+- Lift Strength (float)
+- Lift Boost (float)
+- Control Type (enum)
+- Force Behavior (enum)
+- Air Resistance (float)
+- Stall Angle (float)
+- Steering Strength (float)
+- Manual Steering Angle (float)
+Sean is handling the royal blue Control ports himself; noted, not chased.
+
+## Wheel Joint, inputs (Sean, in game, ~7:01 PM ET; outputs not yet read)
+Physics, Joints/Wheels. Has the solid royal blue Control port like the Aerodynamic Surface; Sean is handling those himself, ignore it here. Inputs as read (Sean restarted mid-list at Discoverable; this is the clean restarted version):
+- Disconnect (exec)
+- Connect (exec)
+- Enable Drive (bool)
+- Discoverable (bool)
+- Drive Speed (float)
+- Drive Torque (float)
+- Drive Dampening (float) [spelling as read]
+- Steer Enable (bool)
+- Steer (float)
+- Steer Limit Angle (float)
+- Steer Torque (float)
+- Suspension Enabled (bool)
+- Suspension Stiffness (float)
+- Suspension Dampening (float) [spelling as read]
+- Suspension Offset (float)
+- Suspension Length (float)
+- Joint Distance (object reference - Sean checked the port and confirmed it is an object reference, not a float)
+Additional Wheel Joint inputs (Sean, ~7:01 PM ET, read after Joint Distance, all bool): Drive When Not Attached To Engine; Can Break; Allow Engine Steer Connect; Reversed; Wheel Visible.
+
+## Universal brick properties (Sean, ~7:02 PM ET)
+Properties that can exist within any brick. The booleans read so far:
+- Visible (bool)
+- Collision Channel 1 (bool), Collision Channel 2 (bool), Collision Channel 3 (bool), Collision Channel 4 (bool)
+- Physics objects can collide with this brick (bool; described by function, exact in-game label not read)
+- Interactable (bool; whether a player can click the brick)
+- Projectiles and hitscan weapons can collide with this brick (bool; described by function, exact in-game label not read)
+Next in Sean's walkthrough: components.
+
+## Components (Sean, ~7:03 PM ET)
+Components that can be attached to bricks, in four categories as read:
+- Environment (5): Audio; Point Light; Spotlight; One Shot Audio Player; Text Decal.
+- Gameplay (10): Bot Spawn; Checkpoint; Damage; Goal Point; Directional Aerodynamic Surface; Attached Zone; Item Spawn; Prefab Spawn; Projectile Spawner; Spawn Point.
+- Utility (7): Brick Property Changer; Seat; Gyroscope; Teleport Destination; Thruster; Weight; Read Brick.
+- Interactive (5): Button; Interactable; Switch; Target; Touch.
+27 components total. Note the overlap: Seat, Gyroscope, Thruster, and Weight appear both as catalog bricks and as attachable components.
+Component principle (Sean, ~7:03 PM ET): each component inside a brick adds the features that other bricks have on their own - i.e. attaching a component gives the host brick the behavior of the corresponding standalone brick/component type.
+
+## Gyroscope, inputs (Sean, in game, ~7:05 PM ET; outputs not yet read)
+Mechanics, Control Units (also a Utility component). Inputs as read:
+- Control Drive & Steer (royal blue Control port; Sean handles these, noted only)
+- Enabled (bool)
+- Discoverable (bool)
+- Strength (float)
+- Damping (float) - Sean corrected himself mid-read: "Damping, not Dampening". FLAG: the Wheel Joint entries above were recorded as read ("Drive Dampening", "Suspension Dampening"); given this correction the game likely spells those Damping too, but they were not re-read - keep as read with this flag.
+- Max Force (float)
+- Target Axis (vector, X / Y / Z components)
+
+## Thruster, inputs (Sean, in game, ~7:06 PM ET; outputs not yet read)
+Utility component / Flight brick. Inputs as read:
+- Enabled (bool)
+- Discoverable (bool)
+- Force (float) - unit as Sean read it: "KGCM/S squared", which he glossed as kilogram per centimeter squared. Recorded as read; the unit string is odd (reads like kg-cm/s^2), flagged, not corrected.
+- Force Application (enum, per Sean's read): Center of Mass, or At Thruster.
+- Throttle (float)
+- Pitch (float)
+- Yaw (float)
+- Spawn Light (bool) - whether the thruster makes a light effect (Sean's gloss; he said not to worry about this one)
+No Control port was mentioned in this read; do not add one.
+
+## Session close, 2026-12-16 ~7:06 PM ET (Sean: "log this all in your documentation")
+Second half of the call added: Seat (full property list, 2 outputs), Rigid Bearing (7 in, 3 out, complete), Rigid Slider (7 in, 3 out, complete), the Control port color (royal blue), Aerodynamic Surface (11 inputs incl. the Control port), Wheel Joint (22 inputs incl. the Control port and Joint Distance as object reference), universal brick properties (8 booleans), the 27 components in 4 categories plus the component principle, Gyroscope (7 inputs), Thruster (8 inputs).
+Still open, marked in place, not guessed: outputs for Aerodynamic Surface, Wheel Joint, Gyroscope, and Thruster (not read this session); the Seat's two missing enum names and the Flying/Ground Controls segmentation; Seat Mode's enum values; Engine input types; Wheel Joint Dampening vs Damping spelling.
+Sean's assessment at close: Bungo has "every single brick pretty much down." Per Sean's standing rule, all of this lives in the working notes only; the Documentation space, Gemini notebook, and Sandbox update at the very end.
+
+## Final quizzes, 2026-12-16 ~7:07-7:13 PM ET
+- Vehicle reference (Bungo's answer, not explicitly confirmed or corrected by Sean): to reference a vehicle you use the Brick Grid wire out of Read Brick Grid placed on the vehicle; the grid reference is the vehicle.
+- Velocity is WORLD space (Bungo's answer, uncorrected): Add/Set Velocity on an entity applies in global axes. On a vehicle circling continuously, X pushes along world X (forward/sideways/backward relative to the vehicle as it turns), Y along world Y, Z straight up. None of them turn with the vehicle.
+- Forward-relative push, full build (Bungo's answer, uncorrected): Read Brick Grid (vehicle ref) -> Get Rotation of Entity -> convert rotator to quaternion -> Rotate Vector applied to Make Vector (speed, 0, 0) -> Add Velocity to Entity, driven repeatedly by a Clock (Timing group, periodic pulse) so the push tracks the heading as the vehicle circles.
+- The tighter build (Bungo's answer after Sean pushed for more specific bricks): Quaternion to Direction (Math - Rotations group) takes the vehicle's quaternion and outputs its forward direction vector directly; Scale Vector by speed, then Add Velocity to Entity. Drops Make Vector and Rotate Vector. Sean's closing verdict on the session: "I think you've got all of it now."
+
+## FINAL PHASE AUTHORIZED (Sean, ~7:14 PM ET)
+Sean directed the end phase, in this order: (1) everything learned this session assigned into the documentation notes; (2) update the Brickadia Wire Logic Documentation space; (3) update the Brickadia Wire Logic Sandbox space from it; (4) update the Gemini NotebookLM notebook "Brickadia Wire Documentation" with the finished documentation as the final home of the best version. This supersedes the earlier "spaces and notebooks only at the very end" hold - the end has arrived.
