@@ -32,4 +32,4 @@ This folder is the source of truth for rebuilding the Brickadia Wire Logic Docum
 - Velocity gates apply in WORLD space; a forward-relative vehicle push is built as Clock -> Get Rotation of Entity -> Quaternion to Direction -> Scale Vector -> Add Velocity to Entity, with Read Brick Grid on the vehicle supplying the vehicle grid reference.
 
 ## Marking rule
-Anything not verified by the sources above stays marked UNVERIFIED in the space, never presented as fact. Known open items: outputs for Aerodynamic Surface, Wheel Joint, Gyroscope, Thruster (not read); Vehicle Engine input types; two Seat enum names not captured; the Sweep vs SweepSimple mapping.
+Anything not verified by the sources above stays marked UNVERIFIED in the space, never presented as fact. Known open items: outputs for Aerodynamic Surface, Wheel Joint, Gyroscope, Thruster (not read); Vehicle Engine input types; two Seat enum names not captured; the Sweep vs SweepSimple Wirescript mapping (the in-game Sweep/Raycast (Advanced) brick itself was fully read by Sean Dec 16, 2026, ports in the ground truth notes and review.md; the plain Sweep/Raycast brick's ports are still UNVERIFIED).

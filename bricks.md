@@ -603,7 +603,7 @@ An entity is any moving thing in the world: a player, a bot, a vehicle, a spawne
 - **Whole Grid Interaction** - Fires when a player interacts with a whole build at once, rather than one single brick.
 - **Whole Grid Targeted Event** - Fires when a player targets a whole build at once.
 - **Sweep/Raycast** - Shines an invisible beam from a point, in a direction you choose, and reports what it hits. Like a laser pointer that can tell you what it is pointing at.
-- **Sweep/Raycast (Advanced)** - The same kind of beam check, with extra options for fine control.
+- **Sweep/Raycast (Advanced)** - The same beam check with full control: you pick what it can hit (bricks, players, the ground and map), how thick the beam is, and what it should ignore. It has separate signals for hit and miss, and besides the hit spot and distance it also reports what it hit and that thing's color.
 
 ### Bricks & Components
 

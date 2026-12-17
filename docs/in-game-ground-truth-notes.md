@@ -329,3 +329,37 @@ Sean's assessment at close: Bungo has "every single brick pretty much down." Per
 
 ## FINAL PHASE AUTHORIZED (Sean, ~7:14 PM ET)
 Sean directed the end phase, in this order: (1) everything learned this session assigned into the documentation notes; (2) update the Brickadia Wire Logic Documentation space; (3) update the Brickadia Wire Logic Sandbox space from it; (4) update the Gemini NotebookLM notebook "Brickadia Wire Documentation" with the finished documentation as the final home of the best version. This supersedes the earlier "spaces and notebooks only at the very end" hold - the end has arrived.
+
+## Sweep/Raycast (Advanced) - full port read (Sean, in game, Dec 16, 2026, ~8:00 PM ET voice call)
+
+Sean read the advanced sweep brick's ports in full. This is ground truth for the in-game brick and supersedes the Wirescript-only picture in review.md for this brick. The plain Sweep/Raycast was NOT read; its ports remain UNVERIFIED. Which Wirescript function (Sweep / SweepSimple) this brick maps to also remains UNVERIFIED.
+
+INPUTS, in the order Sean read them:
+1. Exec (exec, white) - trigger in.
+2. Collision Channel (enum).
+3. Detect Brick Grids (bool).
+4. Detect Players 1 (bool).
+5. Detect Players 2 (bool).
+6. Detect Players 3 (bool).
+7. Detect Players 4 (bool). Sean's side note: Players 1-4 here are the collision channels, the same Collision Channel 1-4 universal brick properties.
+8. Detect Physics (bool).
+9. Detect Map (bool).
+10. Origin (vector, with X / Y / Z component pins).
+11. Direction (vector, with X / Y / Z component pins).
+12. Distance (float).
+13. Radius (float) - the sweep has thickness; it is a swept volume, not an infinitely thin line.
+14. Relative (bool) - read as "Relative"; presumably whether origin/direction are relative to the brick rather than the world, gloss UNVERIFIED.
+15. Ignore Owning Grid (bool).
+16. Ignore Entity (object port, light blue; Sean: "an entity or object, the light blue one").
+17. Additional Ignored Entities (Sean first said object, then corrected to "the grey one"; grey is the Component color in the final color list, which does not obviously fit a list of entities, so the exact type is recorded as read with this flag: UNVERIFIED type, name as read).
+
+OUTPUTS, in the order Sean read them:
+1. Exec Out (exec, white).
+2. Hit (exec) - fires when the sweep hits something.
+3. Miss (exec) - fires when it hits nothing.
+4. Hit Location (vector).
+5. Hit Normal (vector).
+6. Hit Distance (float).
+7. Hit Entity (object).
+8. Hit Brick (brick, purple).
+9. Hit Color (color) - the color of whatever was hit (its paint/material color, per the call discussion).
