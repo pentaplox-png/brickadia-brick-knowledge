@@ -1,0 +1,71 @@
+# Building prefabs that actually place
+
+Notes for anyone building Brickadia prefabs outside the game, with a script or by writing .brz files directly. Everything here was learned by building prefabs, having the game refuse them, and working out why. Follow these rules and your prefab should place the way you wrote it.
+
+## Brick sizes: whole studs and whole plates
+
+For ordinary (non-micro) bricks, the full size has to come out even:
+
+- Full size in X and Y divisible by 10 (whole studs)
+- Full size in Z divisible by 4 (whole plates)
+
+Micro bricks are exempt; they can take odd sizes. The game blocks bricks that break this rule, and it blocks them silently: the brick just does not appear, and every wire touching it fails too. Game-saved builds follow this rule without exception, which is how it was found.
+
+## Component data: no empty scalar fields
+
+A component field that holds a plain value (a number, a switch, text settings) must never be left empty (null) in the file. The game treats that component as invalid and drops it. Empty is only acceptable for optional references to assets, where "nothing" is a real choice.
+
+Concrete example: a text display whose font field is empty gets rejected. Working builds store an actual font there.
+
+## Two bricks in one spot are both lost
+
+If two bricks sit at exactly the same position, the game blocks both of them, marks both components invalid, and refuses every wire that touches either one. Check your build for duplicate positions before you share it, including inside microchips, where a crowded layout makes this easy to do by accident.
+
+## One wire per input
+
+An input pin accepts exactly one wire. A second wire into the same input is refused when the prefab is placed. If two signals need to reach one input, merge them first with a gate (a Logical OR, or an Exec Union for exec signals) and wire the merged output in.
+
+A related trap: when a gate stores a value into a variable, the stored value's type has to match the type of the value wired into it. If they disagree, the write quietly does nothing at runtime, even though every wire looks fine.
+
+## Wheels are entities, not bricks
+
+A working wheel is an entity attached to a wheel joint brick, never a brick parked next to the joint. A tire built out of bricks is decoration; the car will not drive on it.
+
+Vehicle outline, the way game-saved cars are built:
+
+- The build is a physics grid.
+- Wheel joint bricks carry the wheels. Three joint families show up in real builds: suspension joints, micro wheel joints, and standard wheel joints.
+- Each joint's data names its wheel entity and where the wheel sits relative to the joint. Leave those lists empty and the wheels are orphans: they appear, but they are not attached to anything.
+- Wheel types seen in real builds so far: Sport2, GoKart, LandingGear1, Offroad1, Offroad2.
+- Power comes from either the full-size engine brick or the slim engine gate (the slim gate is what most community builds use). The driver's seat wires into the engine, and the engine's drive/steer output wires to every wheel joint.
+- Physics prefabs saved by the game carry a small extra grid-settings record. Builds written by outside tools should include it the same way.
+
+One more file-level note for tool authors: in the main grid's chunk index, the game stores the grid offset as (1024, 1024, 1024). A file that stores (0, 0, 0) there will still place for small builds near the origin, but a vehicle build written in the game's usual coordinates will place only its entities and block every brick. Keep whatever per-chunk counts follow the offset; only the offset itself changes.
+
+## Music: use a real speaker
+
+The Play Global Audio gate is refused when a prefab is placed, even with a song properly set on it. Prefab music players that work use a physical speaker brick instead:
+
+- One speaker brick with an audio emitter component is the output.
+- The song list lives in the chip as one Audio Reference gate per song.
+- Logic picks a reference and feeds it to the speaker's audio input; the speaker plays whatever it is fed and can be switched while it plays.
+
+Volume and how far the sound carries are ordinary emitter settings (volume, inner radius, max distance), so wire those to your controls the same way.
+
+## Microchips: everything crosses at the boundary
+
+Build chips so every input and output goes through a Microchip Input or Microchip Output brick. No signal should cross a chip's wall anywhere else. Chips built this way can be picked up and plugged into other builds without opening them up.
+
+## Pre-share checklist
+
+Run these checks on the finished file before sharing a prefab:
+
+1. Sizes: every non-micro brick obeys the stud/plate rule above.
+2. Overlaps: no two bricks intersect. The game cannot hold colliding bricks.
+3. Positions: no two bricks share an exact position.
+4. Components: no empty scalar fields anywhere.
+5. Wires: no input has more than one wire; no wire points at a brick that is not there.
+6. Stored values: every value a gate stores matches the type of what is wired into it.
+7. Vehicles: every wheel joint names its wheel entity, and the seat and engine are wired as described above.
+
+*Distilled from build reports and game tests, December 2026. If the game proves any of this wrong, the correction wins.*

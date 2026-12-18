@@ -405,3 +405,23 @@ Sean tested measuring a vehicle's horizontal rotation with Get Angular Velocity 
 ## Variable brick, exact outputs (Sean, in main chat, Dec 17, 2026 ~10:35 AM ET)
 The Variable brick has two outputs: Value, and Var Ref. The value stored can be any reference, such as object, bool, enum, etc.
 This corrects the earlier gap in our notes, which had no literal pin layout for the Variable brick itself (only "stores T, internally ref T" from the Wirescript layer). Companion bricks unchanged: Get Variable reads via the reference, Set Variable and Increment Variable write via exec.
+
+## Wheel construction model (Sean, chat, Dec 17, 2026, ~4:36 PM EST, after his buggy load test)
+
+Wheels are built ON the wheel joints, as child objects of the wheel joint. The joint is the parent; the wheel bricks belong to it, not to the chassis grid. Confirmed by his deletion test the same hour: deleting the buggy's wheel joints left its brick-built "wheels" attached to the chassis, proving they had been chassis bricks all along, never children of the joints. Any future vehicle build must parent the wheel assemblies to their joints; the specimen rig (specimen-target-list.md Tier 1 item 2) is to be built this way so the dissection can capture how that parent-child structure is stored.
+
+## Delta Time gate (Sean, Dec 17, 2026, in-game tooltip and picker)
+Delta Time has a SINGULAR output, nothing else. Tooltip verbatim: "Delta Time - Returns the seconds elapsed during the latest world frame, useful for frame-rate-independent movement and animation." Category Wires - Circuits/Timing. This settles the gate's port inventory at the display layer: one output, float seconds.
+
+## Game-authored file evidence (Dec 17, 2026, evening specimen batch)
+
+Two facts from game-authored prefabs Sean provided and Bungo dissected the same evening. Provenance is the files themselves, not a picker read; treat with the same weight as other specimen-file evidence in this record.
+
+- **Seat component, Davive's car:** the seat stores BrickComponentData_Seat_V2 and carries an ExitOffset field (stored value in that file: {X:0, Y:0, Z:50}). Earlier seat reads did not surface this field; it belongs in the Seat_V2 field inventory.
+- **Container change monitoring pattern:** in the container-change monitor panel Sean provided, each channel wires a ContainerChangeDetector's OnChanged output directly to a PointLight's bEnabled input, with the detector's ContainerRef fed by a Variable gate holding a component reference. Detector fires, lamp lights. A working in-game pattern, file-proven end to end (7 of the panel's 9 channels wired this way; the rest are unwired spares).
+
+## Rerouter, purpose and wire geometry (Sean, voice call, Dec 18, 2026, ~8:47 AM ET)
+
+Sean's explanation from building experience. The Rerouter's real job is cable management: in a big wire-brick build the wiring turns into spaghetti, and rerouters are how you organize it into clean cable runs.
+
+Wire geometry: you run a single wire through a rerouter; it does not have a fixed input side and output side. What it does have is direction of travel: where the wire comes from versus where it goes next decides how the wire curves. Chaining rerouters bends the run; two rerouters in a straight line give a straight run; move the outer one off to the side and the wire between them curves into an S shape. So rerouters shape the visual path of a wire run, not just its logical routing. The signal itself passes through unchanged (already documented: pass-through, Component_Internal_Rerouter, RER_Input to RER_Output at the serialized layer).
