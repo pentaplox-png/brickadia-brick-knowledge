@@ -422,3 +422,10 @@ Each item: the question as our documentation held it, the answer, and the docs p
 ## Method note
 
 Every item above traces to a page read in full during this scour (see Coverage), except: the Skyjo pointer (GitHub search result), the World Control and Prefab lesson excerpts (search-result excerpts of those lesson pages, marked as excerpts where used), and absence claims (items 19-20 in Settled), which rest on full reads of the Builtins and Chips pages. Nothing was taken from the four model drafts. Sean's ground truth notes were treated as higher authority throughout; where the docs and his reads differ, both are reported and his read stands.
+
+
+---
+
+## CORRECTION POINTER, Dec 18, 2026
+
+Two claims recorded in this file from the docs CHANGELOG's older sections are superseded by the live changelog's top section, re-read Dec 18, 2026: (1) a `var` CAN store an `any` now (one-element `any[]` backing; this file's "compile error" record is stale); (2) BrickChanged / BrickRemoved bind `brick` and `character` again (this file's "lost their brick output" record is stale). Also: `on Loaded()` is the load trigger and `ReadBrickGrid()` no longer runs at load. Full dated correction with quotes: wirescript-site-census.md, section G. This file's original text is left as the Dec 17 record; read section G alongside it.

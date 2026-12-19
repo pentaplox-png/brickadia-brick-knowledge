@@ -16,6 +16,7 @@ Last synced: December 18, 2026
 - `docs/in-game-ground-truth-notes.md` - direct in-game reads of individual bricks (ports, types, hidden shift-click pins, property lists), recorded Dec 16 to 18, 2026. Highest authority in this repo.
 - `docs/review.md` - the verified master brick list, cross-checked against the Wirescript project's documentation (wirescript.brickadia.dev) and four independent AI drafts.
 - `docs/report.md` - the consolidated rebuild brief and master summary tying the sources together.
+- `docs/brickadia-dev-tools-census.md` - the Dec 18, 2026 sweep of every tool on brickadia.dev and the brickadia-community guides, each checked against its own site or repo with a currency verdict. Verified there: BrickCartographer renders top-down 2D maps only; two true-3D .brz viewers exist (a browser viewer and Kmschr's dlorp), though dlorp v0.1.0 cannot decode current saves.
 - `docs/catalog-review.md` and `docs/catalog-crosscheck.md` - the formal review of the catalog against earlier documentation, including settled naming questions (Stopwatch not Timer, Queue (Ticks)/(Seconds), Join Array, Read Brick Grid, Get Pickup for Item). Settled existence questions: Constant is not a placeable catalog brick (it exists only in the game's data files), and there is no XNOR gate. Delta Time DOES exist: it is a real, placeable brick (Wires - Circuits / Timing, one float output), confirmed in game on Dec 17, 2026. The 455-brick catalog transcription above missed it, so treat that catalog as having at least one gap.
 
 ## Accuracy rule

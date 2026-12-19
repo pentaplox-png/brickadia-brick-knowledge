@@ -648,3 +648,23 @@ Entries 368-427 follow in the next chunk.
 427. BrickComponentType_Expr_GetBrickGrid | bricks: B_1x1_Gate_Expr_GetBrickGrid | in: Entity | out: BrickGrid
 
 End of catalog (427 entries). Note: the last block (roughly entries 332-427) contains many near-duplicate getter families (aim, mass/center of mass, precise vs non-precise location/rotation/velocity, brick-grid getters) with several synonymous component names pointing at the same brick assets; they are reproduced as listed in the source. Some entries in this block may be alternate/legacy names for the same gate; treat display-name mapping for this block as unconfirmed until checked in game.
+
+
+---
+
+## G. Corrections and currency addendum, Dec 18, 2026
+
+Added by the brickadia.dev tools sweep (full record: brickadia-dev-tools-census.md). The live docs CHANGELOG page was re-read in full. It carries no dates and no version headings, and its length (2,181 lines) is identical to the Dec 17 scour's record, so the page most likely has not changed since Dec 17, 2026; the items below are therefore best read as Dec 17 misses plus two genuine supersessions, not as dated news. Nothing in this section deletes the earlier record; it corrects it.
+
+**Two Dec 17 record claims are STALE (contradicted by the live changelog top section):**
+
+1. wirescript-deep-scour.md records (from the 1.0.0-era changelog section) that a `var`/`static var` cannot store an `any` and that an explicit `any` is a compile error. SUPERSEDED: "A `var` of type `any` (top-level, `static` or in a handler) holds a value of any kind... stored as a one-element `any[]` array and read and written at index 0"; `any[]` and `Map<K, any>` also hold values of every kind. Remaining limits: `any` in a `buffer`, record/tuple field, or enum payload is WS025; an `any` var has no ref (WS008).
+2. wirescript-deep-scour.md records that BrickChanged / BrickRemoved lost their brick output in 1.0.0. SUPERSEDED: "BrickChanged and BrickRemoved now bind `brick` (the added, changed or deleted brick) and `character` (the player who did it): `on BrickChanged(zone = z) -> (brick, character) { ... }`."
+
+**One sharpening with practice teeth:** "`on Loaded() { ... }` runs once when the chip is placed, or loaded with a world or prefab... use it in place of `on ReadBrickGrid()`, which the game no longer runs at load." Any lab practice relying on ReadBrickGrid firing at load is stale.
+
+**Items present in the live changelog top section, absent from the Dec 17 record (undatable; page length unchanged, so probably missed rather than new):** targeted custom events (`entity.SendCustomEvent(...)` reaches only the `isObject = true` receivers in that spawned copy or grid; an untargeted send reaches only the others; `ReadBrickGrid()` gives the build its gate sits in); a custom event delivered twice to one receiver on the same tick runs both deliveries in full, and a send gate fired several times in one tick sends every time; `character.GetScale()` / `character.SetScale(scale)`; `arr.join(separator?)`, also callable as `JoinArray(a, sep?)`; `entity.SetVisibleTo(visibleTo?)`; `continue` in a `for` body (WS078 outside a loop, WS081 for statements after it); `match` on int/float/bool/string with literal arms, ranges (`1..10`), string patterns (`"say " .. rest`, `"give ${item} to ${who}"`, WS123), arm alternatives (`N | S => ...`) and guards; WS119 (`@sliced` on a loop nested inside another loop's body warns; only the outermost loop can be sliced); Sweep defaults correction ("its `detect*` flags default on, as does `ignoreOwningGrid`" - the scour's own Sweep table already lists detectBricks default true); VS Code extension 0.1.8 (stated in the docs changelog; the Marketplace listing itself was not fetched).
+
+**Repo currency, verified Dec 18, 2026:** brickadia-community/wirescript has zero commits since Oct 17, 2026; 0 releases, 0 tags; main commit a029a3e; the repo CHANGELOG.md top version is still 2.0.2, so the baseline "GitHub main behind at 2.0.2" remains current. The docs site's changelog top section has no counterpart in the repo - the published toolchain is built from a source the public repo does not reflect, same as the Dec 17 picture.
+
+**Unverified gaps (fetcher 429 hard stop, not source failures):** the published SDK compiler version (baseline 2.6.1; nothing contradicts it, but it could not be re-observed), the Playground's current panels/examples/SDK download (text fetch returns only the app shell; enumeration needs a live-browser pass), the VS Code Marketplace listing's own version/date, the crate-level Cargo.toml version, and a full-docs Luau search. The CHANGELOG itself contains no mention of terrain.

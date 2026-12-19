@@ -425,3 +425,52 @@ Two facts from game-authored prefabs Sean provided and Bungo dissected the same 
 Sean's explanation from building experience. The Rerouter's real job is cable management: in a big wire-brick build the wiring turns into spaghetti, and rerouters are how you organize it into clean cable runs.
 
 Wire geometry: you run a single wire through a rerouter; it does not have a fixed input side and output side. What it does have is direction of travel: where the wire comes from versus where it goes next decides how the wire curves. Chaining rerouters bends the run; two rerouters in a straight line give a straight run; move the outer one off to the side and the wire between them curves into an S shape. So rerouters shape the visual path of a wire run, not just its logical routing. The signal itself passes through unchanged (already documented: pass-through, Component_Internal_Rerouter, RER_Input to RER_Output at the serialized layer).
+
+## Rerouter orientation: the node's facing must match the run's travel direction (Sean, in game, Dec 18, 2026, ~2:30 PM ET)
+
+Sean cut a 5-brick segment out of the Gauntlet 2 Z5 rerouter chain (the button plus the first four nodes of the straight run), exported it, rotated the nodes to the proper facing, and exported it again so Bungo could see the difference. The pair is the evidence: Clipboard_2026-12-18_14-29-32.brz (as it came off the gauntlet) vs Clipboard_2026-12-18_14-29-57.brz (Sean-corrected). Lab copies: inbox/20261218-193051-rerouter-as-authored.brz and inbox/20261218-193052-rerouter-sean-corrected.brz; dissections alongside them in dissections/.
+
+The segment: button at (-24059,-18765,2706), four B_1x1_Reroute_Node bricks at x = -24041, -24031, -24021, -24011, all at y=-18765, z=2706, a straight run traveling along +X. Wiring identical in both files: button Component_Button.bHeld -> node1 RER_Input, then each node's RER_Output -> next node's RER_Input.
+
+- As it came off the gauntlet: all four nodes dir=4, rot=3.
+- Sean-corrected: all four nodes dir=4, rot=0.
+- The button is dir=4, rot=0 in both files; Sean changed nothing else. Positions, sizes ([0,0,0], basic bricks store no size), colors, component data (BrickComponentData_Rerouter is {} on every node in both), and all 4 wires are identical. The only other difference in the files is the bundle timestamps.
+
+Sean's clarification (voice call, Dec 18, 2026, ~5:02 PM ET), his words: "they don't care which direction they face. It just makes it better when the wire goes straight instead of having a bunch of S shapes in between each rerouter because the wire is trying to go into the backside of one that's facing sideways." So facing is NOT functional: the signal passes regardless (proven independently by gauntlet-3 Z1, all three facings lit). Facing is cable-path quality: a node facing along the run lets the wire enter and exit straight; a sideways-facing node forces the wire to bend around into its backside port, drawing S-curves between nodes. The authoring rule below stands, as a routing-quality rule, not a conduction rule.
+
+The rule: a reroute node has a through-axis. Its RER_Input and RER_Output faces sit on opposite sides of the brick, and the node's facing must line that axis up with the direction the cable run travels through it. With dir=4 (upright, facing axis +Z), rot steps the through-axis in 90-degree increments around vertical: rot=0 puts the through-axis along X, rot=1 along Y, and rot=2 / rot=3 are the same two axes with the input and output faces swapped (the 180-degree pairing is derived from the quarter-turn structure, not separately demonstrated). For a run traveling along +X the correct facing is rot=0. The gauntlet segment's rot=3 pointed every node's through-axis along Y, across the run instead of along it, so the cables entered and exited through the sides of the run. All four nodes were wrong the same way: uniformly one quarter-turn off, rot=3 where rot=0 belonged.
+
+Corroboration from game-authored specimens (positional, not wire-traced): the jumping frog's reroute nodes sitting in a run along Y are rot=1 (dissection 20261217-212849, bricks #52-#55), and the jet's reroute nodes in Y runs are rot=1 (dissection 20261217-214650, bricks #34-#36 and others). Even rots go with X-axis runs, odd rots with Y-axis runs.
+
+Authoring rule: set each reroute node's rot from the run's local travel direction at that node (X run: rot 0 for +X travel, 2 for -X; Y run: 1 for +Y, 3 for -Y; the travel-sign pairing within each axis is the derived part). Never blanket one rot across a chain that turns: a bend or a return leg needs its own rot. Which rot a bend node itself takes is not settled by this pair.
+
+One provenance flag, recorded plainly: the shipped gauntlet-2.brz and Sean's own as-placed Gauntlet 2 return (dissection 20261218-192805) both read rot=0 on these same four nodes at these same positions. The rot=3 state exists only in Sean's first segment export. So the segment's "before" state matches neither G2 file on record. Sean confirmed Dec 18, 2026 that he is not sure what was responsible for the rot 3 change, he did not knowingly re-create it; his best guess, his words: "must have been a quirk from when i placed it," a placement-time transform not visible in the files. The orientation rule above is Sean's stated ground truth and matches the game-authored specimens; only the rot=3 export's provenance is unresolved.
+
+## Game verdicts from the Dec 18, 2026 evening test round (Sean, in game; returns dissected in the lab)
+
+Source: Sean's in-game tests and voice-call reports, plus copy-out returns dissected the same evening. Lab records: SEAN-GAME-TESTS.md items 48-62, the test-subjects folders, and the build REPORT.md files. Filed at the Dec 18, 2026 evening knowledge sync.
+
+### Single-system tests 01-08 (all Dec 18, 2026)
+
+- Test 01 (motor link): FULL HIT. A motor drives nothing without a written joint link tying the joint brick to its moving grid; with the link authored, the linked side snapped (45.586) and the unlinked control read 0. The joint-link question is closed.
+- Test 02 (shuffle A/B): the AND-levels-into-Exec_Union merge is EXONERATED (CNT A=4, CNT B=4 over 4 fires). The music player's dead shuffle is not that merge pattern.
+- Test 03 (slider): FULL HIT. The slider joint brick is static, mounted on the static brick below it; the child brick rides it.
+- Test 04 (arch ladder): the placement separator was stored Y (depth), not the predicted axis: stored Y=10 blocked, Y=15 placed; the minimum stored Y is between 11 and 15.
+- Test 05 (color scale): FULL HIT, every number exact. TextDisplay color values are BYTE scale 0-255.
+- Test 06 (array banks): FULL HIT. Arrays of 100 / 1,000 / 10,000 elements all work; no cap at or below 10,000.
+- Test 07 (bearing with load): instrument failure, not a bearing result: 4 wires were lost to three invented port names. Port names are load-bearing: CompareGreater's output is bOutput, ChangeDetectorExec's pulse is OnChanged, Branch's true output is ExecOutA.
+- Test 08 (OR wire): the exact LogicalOR to Exec_Toggle pair CONNECTED in a minimal chip (59/59 wires); the pair, the port pair, and the run geometry are exonerated. (Stations A and C proved connection, not conduction: a tie-true input saturated their ORs from spawn, so no rising edge ever reached the toggles.)
+
+### The play wire (music player v2.6 to v2.8, test-09)
+
+One wire, orPlay.bOutput to tglPlay.Exec, has been refused at paste in FOUR consecutive builds: v2.6 and v2.7 (inside the 429-brick chip), v2.8 (inside a dedicated 8-brick playchip; return census 590/591 wires, that wire the only one missing), and test-09 (inside a full replica of the player's chip, 705/706). The refusal follows the wire and its circuit, not the host chip's size or population: the small-chip-context theory is FALSIFIED by the v2.8 return. Why the game refuses this wire is NOT established. Test-10 (built, awaiting Sean's test) discriminates the circuit differences against test-08 station A, the one connecting case.
+
+### Shuffle (test-09, partial run)
+
+Sean pressed RUN once instead of four times, so only step 1 (SHUFFLE ON) executed. Verdict from the return: the shuffle toggle tglShuf DOES flip (stored true, flip counter 1, driven through the branch's own inShuf to EdgeDetector path inside the full player-chip replica). The never-flips suspicion is dead. Whether the Random gate fires and whether its write lands in the track index were NOT tested by this run (the NEXT steps never ran); three more RUN presses on the same placed prefab decide both.
+
+### Dune Buggy v4.3 / v4.4 (servo, light bar, switch)
+
+- v4.3: the light bar rested horizontal (the joint link's relative-rotation compensation works) but faced BACKWARD, and the servo SWIVELED horizontally: a dir=4 servo's axis is VERTICAL (yaw), game-proven. The pitch form is dir=1 (sideways) plus the inverse link rotation.
+- Driving is CONFIRMED for the v4 line (Sean: "it drives perfectly! nailed it.").
+- v4.4: the light switch, moved to the cockpit ledge at the driver's left elbow, turns on ALL the lights (headlights, taillights, light bar), confirmed. The bar rests angled forward and slightly down with the switch on, consistent with the driven on-state; Sean did not observe pitch motion and directed that it be parked, not chased.

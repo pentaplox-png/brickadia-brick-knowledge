@@ -59,3 +59,6 @@ Naming rule that runs through everything: three layers, always labeled - in-game
 ## Where things stand
 - Verified master: review.md. Catalog of record: in-game-catalog-455.md. Serialized layer of record: wirescript-site-census.md section C. Music list of record: music-identifiers-canonical.md. Open list of record: open-items.md.
 - The public repo copy of this research (docs/ folder) was synced Dec 17, 2026 BEFORE this consolidation; the repo does not yet contain INDEX.md, open-items.md, music-identifiers-canonical.md, or the consolidated review.md. A re-sync is a separate task, not part of this consolidation.
+
+### Added Dec 18, 2026
+- **brickadia-dev-tools-census.md** - The brickadia.dev tools census and brickadia-community.github.io guides sweep (Sean, Dec 18, 2026): per-tool currency verdicts for every native current-format tool, the verified BrickCartographer correction (2D top-down, not 3D), the true-3D .brz viewer hunt (danteori/brick-viewer and dlorp exist and are adoptable), Wirescript currency corrections (also filed as section G of wirescript-site-census.md), the community wiki enumeration (one vehicle guide, no wiring/logic guides), and the practice-change list. Status: CURRENT. Feeds: the BRZ viewer project, prefab work, NOTES-FOR-FUTURE-BUNGO.md.

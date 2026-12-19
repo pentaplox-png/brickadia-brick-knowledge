@@ -25,6 +25,8 @@ If two bricks sit at exactly the same position, the game blocks both of them, ma
 
 An input pin accepts exactly one wire. A second wire into the same input is refused when the prefab is placed. If two signals need to reach one input, merge them first with a gate (a Logical OR, or an Exec Union for exec signals) and wire the merged output in.
 
+One known fault, still unexplained: a Logical OR feeding an exec toggle's Exec input has been refused at paste in four consecutive builds of ours (in a 429-brick chip, in a dedicated 8-brick chip, and in a full replica), while the identical pair connects in a minimal test chip. If a merged feed into a toggle refuses in your build, that is this known fault, not a wiring mistake; the cause is not established yet.
+
 A related trap: when a gate stores a value into a variable, the stored value's type has to match the type of the value wired into it. If they disagree, the write quietly does nothing at runtime, even though every wire looks fine.
 
 ## Wheels are entities, not bricks
@@ -42,6 +44,16 @@ Vehicle outline, the way game-saved cars are built:
 
 One more file-level note for tool authors: in the main grid's chunk index, the game stores the grid offset as (1024, 1024, 1024). A file that stores (0, 0, 0) there will still place for small builds near the origin, but a vehicle build written in the game's usual coordinates will place only its entities and block every brick. Keep whatever per-chunk counts follow the offset; only the offset itself changes.
 
+## Joints: a joint brick alone drives nothing
+
+Motors, bearings, and sliders move a second grid only when the file also carries a joint link tying the joint brick to that grid. A joint brick placed by itself, with bricks piled on it, does nothing: the moving side is a separate grid, and the link is what connects them. Game-saved builds always carry the link. (Game-proven: a linked motor snapped its load to 45.586 units of rotation in testing; the identical unlinked control read 0.)
+
+The link also carries a relative rotation, and that rotation composes with the joint brick's own orientation to set the moving grid's rest pose. When a joint brick is rotated, game-authored links store the inverse of that rotation, which keeps the moving part world-aligned at rest. Author the link rotation as identity against a rotated joint brick and the moving part spawns in the brick's rotated frame instead.
+
+Servo axes, game-proven: an upright servo (the flat form, lying on a horizontal surface, top face up) turns around the vertical axis: it yaws. To pitch a part up and down, mount the servo sideways and give its link the inverse rotation described above.
+
+A slider joint brick is the static side: mount it on the static brick below, and the child brick rides it.
+
 ## Music: use a real speaker
 
 The Play Global Audio gate is refused when a prefab is placed, even with a song properly set on it. Prefab music players that work use a physical speaker brick instead:
@@ -56,6 +68,12 @@ Volume and how far the sound carries are ordinary emitter settings (volume, inne
 
 Build chips so every input and output goes through a Microchip Input or Microchip Output brick. No signal should cross a chip's wall anywhere else. Chips built this way can be picked up and plugged into other builds without opening them up.
 
+## Text displays: glyph size is a field, colors are 0 to 255
+
+A text display's glyph size is its LineHeight field, in world units per line. The default is 10, which makes stud-tall letters; real game-authored labels run roughly 0.5 to 2.6. Set LineHeight explicitly on every display you author.
+
+Color values wired into a display's color inputs are byte scale, 0 to 255 per channel, not 0 to 1 floats. Game-proven: a display fed 255 stored and showed full intensity; a display fed 1 stored 1.
+
 ## Pre-share checklist
 
 Run these checks on the finished file before sharing a prefab:
@@ -67,5 +85,6 @@ Run these checks on the finished file before sharing a prefab:
 5. Wires: no input has more than one wire; no wire points at a brick that is not there.
 6. Stored values: every value a gate stores matches the type of what is wired into it.
 7. Vehicles: every wheel joint names its wheel entity, and the seat and engine are wired as described above.
+8. Joints: every motor, bearing, or slider that should move a grid carries a joint link to that grid, with the link rotation set as described above.
 
 *Distilled from build reports and game tests, December 2026. If the game proves any of this wrong, the correction wins.*
