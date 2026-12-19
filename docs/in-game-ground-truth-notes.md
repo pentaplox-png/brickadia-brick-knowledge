@@ -474,3 +474,23 @@ Sean pressed RUN once instead of four times, so only step 1 (SHUFFLE ON) execute
 - v4.3: the light bar rested horizontal (the joint link's relative-rotation compensation works) but faced BACKWARD, and the servo SWIVELED horizontally: a dir=4 servo's axis is VERTICAL (yaw), game-proven. The pitch form is dir=1 (sideways) plus the inverse link rotation.
 - Driving is CONFIRMED for the v4 line (Sean: "it drives perfectly! nailed it.").
 - v4.4: the light switch, moved to the cockpit ledge at the driver's left elbow, turns on ALL the lights (headlights, taillights, light bar), confirmed. The bar rests angled forward and slightly down with the switch on, consistent with the driven on-state; Sean did not observe pitch motion and directed that it be parked, not chased.
+
+## Post-sync addendum (Dec 18, 2026, night): the play wire convicted, the player finished
+
+Filed at the follow-up sync the same night; the section above was written before these tests ran.
+
+### Test-09 second return: shuffle fully settled
+
+Sean pressed RUN three more times on the same placed test-09 prefab, completing the script. Every prediction hit: REROLLS 2, draws 49.1104 and 56.0830, the index took 49 then 56, and the sequential control stepped 56 to 57. The Random gate fires and draws (exactly one draw per shuffle-on NEXT), and the random write lands in the track index. The shuffle branch is correct in its own chip; all three dossier unknowns are settled.
+
+### Test-10: the feedback cycle is the convict
+
+All four OR-to-toggle test wires connected. The one refused wire was the feedback loop's return leg (toggle output into the NOT gate) in the only station carrying the cycle. The refusal record is five for five loop wires across v2.6, v2.7, v2.8, test-09, and test-10; no loopless circuit in this line has ever lost a wire. The constant tie and the chip-output crossing are both cleared. Which leg gets refused varies; no engine mechanism is asserted.
+
+### Test-11: two loop breaks, both game-proven
+
+All three stations pasted clean (204/204 wires). Station V (state mirrored into a Var, skip leg reads the Var) read its exact predicted row and ends ON. Station B (the player's exact loop with BufferTicks(3) in the return leg) also read 1,1,0,1: a BufferTicks DOES hold a bool level at the downstream gate. The loopless control read its designed floor.
+
+### Music player v2.9: CLOSED
+
+Built on station V's shape. Sean's test return: 601/601 wires, play works, skip-while-playing changes track without pausing, and shuffle works end to end with the physical buttons (toggle flipped on his presses, Random drew 103.757, index 103 selected Vibe; Vibe is first in the game's listing but index 103 of 111 in the player's bank). Sean confirmed Dec 18, 2026 that the design works as designed (the button arms shuffle mode; NEXT/PREV jump random while armed) and directed that work on the player stop. The player line is closed; v2.9 is the final build.

@@ -68,6 +68,15 @@ Volume and how far the sound carries are ordinary emitter settings (volume, inne
 
 Build chips so every input and output goes through a Microchip Input or Microchip Output brick. No signal should cross a chip's wall anywhere else. Chips built this way can be picked up and plugged into other builds without opening them up.
 
+## Feedback loops: a wire that circles back can be refused
+
+Game-proven across five builds (Dec 18, 2026): when a circuit contains a loop, a gate's output wired back around to feed its own input chain (for example a toggle whose output feeds a NOT and an AND that feed the OR that fires the toggle), the game refuses one of the loop's wires at paste. Which wire it picks varies. Circuits with no loop have never lost a wire this way, and the same gates connect fine without the loop.
+
+Two fixes are game-proven:
+
+- Hold the state in a variable instead: mirror the toggle into a Var with small set gates, and let the return leg read the Var. No gate wires directly back into its own chain.
+- Put a BufferTicks gate in the return leg. A tick buffer holds a true/false level, so the downstream gate still sees the state it needs, and the loop pastes clean.
+
 ## Text displays: glyph size is a field, colors are 0 to 255
 
 A text display's glyph size is its LineHeight field, in world units per line. The default is 10, which makes stud-tall letters; real game-authored labels run roughly 0.5 to 2.6. Set LineHeight explicitly on every display you author.
