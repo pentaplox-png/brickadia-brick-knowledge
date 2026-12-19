@@ -2,7 +2,7 @@
 
 Community documentation for Brickadia's wire system: every brick in the in-game catalog, what it does, and its exact ports and data types.
 
-Last synced: December 18, 2026
+Last synced: December 19, 2026
 
 ## Start here
 
@@ -17,6 +17,9 @@ Last synced: December 18, 2026
 - `docs/review.md` - the verified master brick list, cross-checked against the Wirescript project's documentation (wirescript.brickadia.dev) and four independent AI drafts.
 - `docs/report.md` - the consolidated rebuild brief and master summary tying the sources together.
 - `docs/brickadia-dev-tools-census.md` - the Dec 18, 2026 sweep of every tool on brickadia.dev and the brickadia-community guides, each checked against its own site or repo with a currency verdict. Verified there: BrickCartographer renders top-down 2D maps only; two true-3D .brz viewers exist (a browser viewer and Kmschr's dlorp), though dlorp v0.1.0 cannot decode current saves.
+- `docs/ea4-changelog-cl18263.md` - what the EA4 update (changelog CL18263, December 19, 2026) changed: rail mounts and followers, ball joints, interactive bearings and sliders, Luau modding, wire port labels, brick destruction, and procedural terrain. The 455-brick catalog above is the final pre-EA4 (EA3) catalog; EA4 adds to it.
+- `docs/ea4-new-content-from-specimen.md` - EA4 content confirmed from actual game files, not just the changelog: the interactive bearing's stored form and output ports, the Lantern material, how wire port labels are stored and what happens to them when bricks are copied, a working micro ball joint rope, a monorail loop built from rail mounts and a rail follower, and the first mod-added bricks seen in a prefab (Train Signals, Big Numbers), which are mod content, not base game.
+- `docs/discord-sweep-2026-12-19.md` - a read-only pass over the official Brickadia Discord on EA4 launch day. Developer and staff statements come first; community techniques sit in their own section and are labeled as community claims, which means they have not been verified in game.
 - `docs/catalog-review.md` and `docs/catalog-crosscheck.md` - the formal review of the catalog against earlier documentation, including settled naming questions (Stopwatch not Timer, Queue (Ticks)/(Seconds), Join Array, Read Brick Grid, Get Pickup for Item). Settled existence questions: Constant is not a placeable catalog brick (it exists only in the game's data files), and there is no XNOR gate. Delta Time DOES exist: it is a real, placeable brick (Wires - Circuits / Timing, one float output), confirmed in game on Dec 17, 2026. The 455-brick catalog transcription above missed it, so treat that catalog as having at least one gap.
 
 ## Accuracy rule
