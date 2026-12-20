@@ -83,6 +83,15 @@ A text display's glyph size is its LineHeight field, in world units per line. Th
 
 Color values wired into a display's color inputs are byte scale, 0 to 255 per channel, not 0 to 1 floats. Game-proven: a display fed 255 stored and showed full intensity; a display fed 1 stored 1.
 
+## Rails: the wire port order matters, and followers need their own grid
+
+Game-proven Dec 19, 2026, the hard way (a 23-mount roller coaster refused all 24 of its rail components, six probe builds to find out why):
+
+- **The file's wire port name table has an order, and some components read it differently.** The game writes that table as Back first, then Front. Our tool wrote Front, then Back. Ordinary components follow the table in the file, but the powered rail mount (an "Internal" component type) looks its ports up in the game's fixed order instead. With the table flipped, both wires into every powered mount landed on the wrong ports, the game marked them invalid, and the failure spread down the connected chain of mounts. If your build wires any Internal component type, write the port table in the game's order (for rails: Back, Front). Our own tool now takes this as an explicit setting and refuses to build if the setting does not match the ports actually used.
+- **Values are not the trap.** The same build failed with the powered mounts at their factory speed and power settings, and passed with only the port order changed. A powered mount's stored speed and power do not affect whether the prefab places.
+- **A rail follower needs its own moving grid.** A follower parked in the main static grid never attaches to the rail, even when the rail itself draws correctly. Put the follower in its own dynamic (physics) grid, the way the game's own monorail builds do, and it sits on the mount and rides.
+- **Component chunks need their full trailing data.** Files written for the current game version carry extra per-type version fields at the end of each component chunk. Omit them and the newest component types (the whole rail family among them) are rejected as invalid even when their own data is perfect.
+
 ## Pre-share checklist
 
 Run these checks on the finished file before sharing a prefab:
@@ -95,5 +104,6 @@ Run these checks on the finished file before sharing a prefab:
 6. Stored values: every value a gate stores matches the type of what is wired into it.
 7. Vehicles: every wheel joint names its wheel entity, and the seat and engine are wired as described above.
 8. Joints: every motor, bearing, or slider that should move a grid carries a joint link to that grid, with the link rotation set as described above.
+9. Rails: the wire port table is written in the game's order for any build wiring an Internal component type, and every rail follower sits in its own dynamic grid.
 
 *Distilled from build reports and game tests, December 2026. If the game proves any of this wrong, the correction wins.*
