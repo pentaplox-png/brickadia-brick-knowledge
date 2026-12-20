@@ -1,3 +1,5 @@
+# In-Game Catalog (455 Transcription, EA3-final) | Date: Dec 2026 | Provenance: Gemini transcription of Sean's in-game catalog video (missed Delta Time; see Dec 17 ground-truth update). For EA4 CL18263 changes, see docs/ea4-changelog-cl18263.md.
+
 Complete catalog documentation covering all **455 bricks and wire gates** across Brickadia's **Physics**, **Mechanics**, **Wires - Circuits**, **Wires - Data**, and **Wires - Gameplay** tabs (with `SHOW ADVANCED` enabled).
 
 | Catalog Category | Subcategories | Total Bricks / Gates |

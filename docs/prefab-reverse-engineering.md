@@ -1,5 +1,7 @@
 # Brickadia Prefab / Save Reverse Engineering - Research
 
+Baseline: pre-EA4 CL18263. This research predates EA4; format and schema claims describe the pre-EA4 state unless a dated note says otherwise.
+
 Researched Dec 17, 2026. Purpose: prep for a Muse skill on dissecting and building Brickadia prefab/save files (.brz, .brdb, legacy .brs).
 
 Priority note (Sean's direction): .brz is the current format, .brs is deprecated (the game dropped .brs support in EA3). Everything below weights .brz/.brdb first. .brs material is legacy background. Every tool in the table is labelled CURRENT FORMAT or LEGACY.
@@ -271,11 +273,11 @@ Per the knowledgebase, several sharp edges "were only discovered by loading a sa
 ## Open questions
 
 1. **[?]** Exact bit layout of the brdb orientation u8. The BRS packing (direction * 4 + rotation in the low bits of a 24-bit field) is documented; the byte's layout is not stated in the brdb docs read here. Check crates/brdb source (orientation handling in the wrapper) before hand-decoding.
-2. **[?]** Collision flag count discrepancy: soa.md lists seven CollisionFlags_* fields (Player, Player1, Player2, Player3, Weapon, Interaction, Physics); SAVE_FORMATS.md says eight arrays and includes Tool. One of the two is stale, or Tool is stored elsewhere.
+2. **[?]** Collision flag count discrepancy: soa.md lists 7 CollisionFlags_* fields (Player, Player1, Player2, Player3, Weapon, Interaction, Physics) while SAVE_FORMATS.md lists 8 (adding Tool). One of the two is stale, or Tool is stored elsewhere. Spot-check against a live CL18263 .brz chunk.
 3. **[?]** Whether the .brs binary stores wires at all. brs-js's legacy object has a wires array; the documented .brs sections do not include one.
 4. **[?]** The full field list of Meta/World.json and Meta/Prefab.json. Prefab.json is known to carry paste pivots and grid offset (brs-js), and Bundle.json carries description and authors; a complete Meta schema was not read.
-5. **[?]** EA3 vs Latest schema differences in detail (brdb docs/format/msgpack-schema/older-versions.md was located but not read in full). EA3 saves predate the wire and component rewrite; names and some encodings differ.
-6. **[?]** A complete enumerated catalog of serialized brick asset names (B_ / PB_) and component type names. Machine-readable versions exist in brs-js's generated BRICK_ASSETS / COMPONENTS catalogs and the brdb crate's assets module; neither was dumped for this research.
+5. **Resolved Dec 17, 2026:** EA3 vs Latest schema differences in detail (brdb docs/format/msgpack-schema/older-versions.md). The file was located but not read in full during this research; the site census read it in full the same day (wirescript-site-census.md sections B6 and D) and summarized its rename content there. EA3 saves predate the wire and component rewrite; names and some encodings differ.
+6. **[?]** Partially resolved Dec 17, 2026: the enumerated catalog of serialized component type names was dumped the same day (wirescript-site-census.md section C, 398 verified entries, with the machine-readable lab extraction in components.json). Still open: a standalone enumerated catalog of serialized brick asset names (B_ / PB_) as its own list; section C gives bricks per component, not a brick-asset census. Machine-readable versions exist in brs-js's generated BRICK_ASSETS / COMPONENTS catalogs and the brdb crate's assets module.
 7. **[?]** The migrations system (brdb docs mention migrations.json for upgrading older saves); located, not read.
 8. **[?]** Minigame.bp and Environment.bp appear in the file tree as "reserved, not serialized" per SAVE_FORMATS.md; where minigame and environment data actually live in current saves was not pinned down.
 
@@ -293,4 +295,4 @@ Per the knowledgebase, several sharp edges "were only discovered by loading a sa
 
 - review.md's serialized layer (Const gate from brdb logic source, Rerouter RER_Input / RER_Output from Component_Internal_Rerouter, BRDB variant names like BoolAnd and ModFloored that model drafts misused as brick names) is now backed by primary sources: WIRING_AND_WIRESCRIPT.md's LogicGate table and soa.md's struct naming. The three-layer rule stands: display name (catalog), Wirescript name, serialized name (this file's layer).
 - report.md's settled item "Constant exists only at the brdb save-file layer, not as a placeable catalog brick" is confirmed by the LogicGate helper list, which includes Const as a gate variant the crate can emit.
-- The music work (shuffle-build-prep.md) touches this layer too: external asset references are (type, name) pairs in GlobalData, which is how a save points at game assets such as audio descriptors instead of embedding them.
+- The music work (shuffle-build-prep.md, private workspace, not in public repo) touches this layer too: external asset references are (type, name) pairs in GlobalData, which is how a save points at game assets such as audio descriptors instead of embedding them.

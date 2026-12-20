@@ -2,7 +2,7 @@
 
 Community documentation for Brickadia's wire system: every brick in the in-game catalog, what it does, and its exact ports and data types.
 
-Last synced: December 19, 2026
+Last synced: December 20, 2026
 
 ## Start here
 
@@ -22,6 +22,7 @@ Last synced: December 19, 2026
 - `docs/discord-sweep-2026-12-19.md` - a read-only pass over the official Brickadia Discord on EA4 launch day. Developer and staff statements come first; community techniques sit in their own section and are labeled as community claims, which means they have not been verified in game.
 - `docs/reviews/jim-repo-review-2026-12-19/` - a full independent review of this repo and its master sources by a second AI reviewer (Jim, a Gemini agent), Dec 19, 2026: 87 findings with verdicts, fix passes, coverage gaps, and the sync-time wording drafts the findings produced. Published as the review record; the fixes it drafts are being folded into the docs in stages.
 - Rails, solved Dec 19, 2026: the roller coaster builds that lost every rail component at paste were failing on the file's wire port table order, not on rail data. The powered rail mount reads its ports in the game's fixed order (Back, Front); a file declaring the reverse order lands its wires on the wrong ports and the failure cascades down the mount chain. The settled findings, including the follower dynamic-grid rule and the component chunk version fields, are in `docs/review.md` (Rail authoring addendum) and in plain form in `engineering.md`.
+- `docs/rail-findings.md` and `docs/rail-findings-engineering.md` - Jim's rail findings from the Dec 19 to 20, 2026 coaster work, published Dec 20, 2026: the plain-language layer (powered mount port order as an outside-tools note, surface-paste height and sunk bricks, building a rideable rail car) and the technical layer (the Internal port-order registry rule, true extents and surface-rested paste, follower and seat recipes, the drive rule, and Dec 20, 2026 game-verified additions: segmented slopes ride bumpy where long spans ride smooth, and a booster loop exits slow, like a conveyor, not a slingshot; the lift drive-mode test is still pending).
 - `docs/catalog-review.md` and `docs/catalog-crosscheck.md` - the formal review of the catalog against earlier documentation, including settled naming questions (Stopwatch not Timer, Queue (Ticks)/(Seconds), Join Array, Read Brick Grid, Get Pickup for Item). Settled existence questions: Constant is not a placeable catalog brick (it exists only in the game's data files), and there is no XNOR gate. Delta Time DOES exist: it is a real, placeable brick (Wires - Circuits / Timing, one float output), confirmed in game on Dec 17, 2026. The 455-brick catalog transcription above missed it, so treat that catalog as having at least one gap.
 
 ## Accuracy rule

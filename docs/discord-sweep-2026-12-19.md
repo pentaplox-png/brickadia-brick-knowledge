@@ -2,7 +2,7 @@
 
 Source: read-only sweep of the official Brickadia Discord (server ID 341536616759820298), run Dec 19, 2026, 3:17 to 3:29 PM EST. Nothing was posted, reacted to, or changed.
 
-How to read this file: official statements (developers, staff, announcements, the published changelog) are in sections 1 to 3 and are labeled with who said them and where. Community claims are in section 4 and are labeled as community claims. A community claim is not a verified fact until it is checked in game or against a file. Sweep limits are at the end, in section 6.
+How to read this file: official statements (developers, staff, announcements, the published changelog) are in sections 1 and 2 and are labeled with who said them and where. Section 3 mixes official statements with community material; the community items there are labeled as community where they appear. Community claims are in section 4 and are labeled as community claims. A community claim is not a verified fact until it is checked in game or against a file. Sweep limits are at the end, in section 6.
 
 ## 1. Official: the EA4 / CL18263 changelog
 
@@ -114,7 +114,7 @@ Source: the official changelog on the brickadia.com blog, by durb and Zeblote, D
 - The -WorldFile launch option accepts .brz worlds.
 - A dedicated server stays up in an empty world if the requested world fails to load.
 - File locking.
-- Engine updates: Unreal Engine 5.8.4 to 5.10.0, FSR 4.1.2, DLSS 8.9.1, PhysX 5.13, zstd 1.6.0.
+- Engine updates: Unreal Engine [starting version UNVERIFIED; 5.8.4 not corroborated in changelog] to 5.10.0, FSR [version UNVERIFIED; 4.1.2 not corroborated], DLSS [version UNVERIFIED; 8.9.1 not corroborated], PhysX 5.13, zstd 1.6.0.
 - -RemoteConsole over TCP.
 - br.DrawDebug.Collision visualizes colliders.
 
@@ -122,7 +122,7 @@ Source: the official changelog on the brickadia.com blog, by durb and Zeblote, D
 
 Channel: #dev-media (developers only).
 
-- Dec 13, 2026, Sixmorphugus, on wire labels: "you can now tidy messy wires without rerouters by clicking a wire and giving it a label, which will hide the middle part of the wire and take it into/out of a text label instead." Note: this is the developer description of the feature. Sean's editor ground truth differs in detail: the label renders as a tag on the output port covering the start of the wire, and clearing the label shows the wire again.
+- Dec 13, 2026, Sixmorphugus, on wire labels: "you can now tidy messy wires without rerouters by clicking a wire and giving it a label, which will hide the middle part of the wire and take it into/out of a text label instead." Note: this is the developer description of the feature. Sean's editor ground truth differs in detail: the label renders as a tag on the output port covering the start of the wire, and clearing the label shows the wire again. See docs/ea4-new-content-from-specimen.md for verified BRSavedComponentChunkSoA wire-label behavior (source-keyed annotations only; no wireless routing)
 - Dec 15, 2026, Zeblote: "microchip inputs are no longer required to wire external data into loops," posted with an image of a loop. This is relevant to our chip practice. File it as an official claim to verify, not as a rule change: our builds keep the microchip boundary brick rule until a game test says otherwise.
 - Dec 12, 2026, Zeblote: ghost collisions on brick seams. "ghost collisions on seams between bricks are finally a thing of the past!"
 - Dec 12, 2026, Zeblote: a destruction demo became a full game mode, using destruction and Luau scripting to track progress, shared on the gallery.
@@ -169,7 +169,7 @@ Both in #luau-api-requests, by Lizard Beeboy, Dec 19, 2026:
 
 All items in this section are community claims from #wires, #guides-tools-etc, and help threads. None are verified in game by us.
 
-- Servo slider snapping, Zaxabock and toval, #wires, Dec 19, 2026: to snap a servo slider to fixed steps, run current position through divide by n, round, times n, back to current position, with a weak servo, so a player can drag it by hand and it still settles on release. Concrete 4-step form: percentage, times 4, round, divide by 4, giving 0, 0.25, 0.50, 0.75, 1. The problem it solves: jitter when position is set every tick.
+- Servo slider snapping, Zaxabock and toval, #wires, Dec 19, 2026: to snap a servo slider to fixed steps, run current position through multiply by n, round, divide by n, back to current position, with a weak servo, so a player can drag it by hand and it still settles on release. Concrete 4-step form: percentage, times 4, round, divide by 4, giving 0, 0.25, 0.50, 0.75, 1. The problem it solves: jitter when position is set every tick.
 - Boids, toval, #wires, Dec 19, 2026: thousands of TextDisplay bricks inside a black box, with text offset moving the dots in 3D. Spatial hashing with precomputed 3-bin ranges, a single iteration over 9 cells, and spans copied into one contiguous array.
 - FOV detection, rerere284, #wires, Dec 18, 2026: the featured wire tutorial world has the exact math. The same poster claims the Speaker brick has a look-at loudness setting, marked "iirc" by the poster.
 - Wirescript tip, messem10, in cake's Wirescript thread in #guides-tools-etc, Dec 19, 2026: declare string vars with an explicit type, var iinput: string = "", because a bare "" is stored as null, has no type, and errors with WS004.

@@ -24,7 +24,7 @@ Devlog #9 (terrain deep dive) was already summarized separately. This note recor
 - Brick and Component gates: query, place, delete, move, rotate, resize bricks from wires.
 - Player Rule and Team Rule gates (Add, Remove, Has, Get and Set property).
 - Music Reference, Bot AI Reference, Set Bot AI, Get Drop Contents gates.
-- Wire function references and direct wiring into callable microchips.
+- Wire function references and direct wiring into callable microchips. (Witnessed Dec 19, 2026 in the Steve mechsuit: a callable chip nested inside another chip.)
 - Counter gate: new Reset input; setting Count to 0 counts indefinitely.
 - Editable wire output port labels in the Connector tool.
 - The Connector now explains why a wire connection cannot be made. (Directly relevant to our paste-refusal research: the game now names its reason in the editor.)
@@ -35,13 +35,13 @@ Devlog #9 (terrain deep dive) was already summarized separately. This note recor
 - Callable microchip boards fixed: inputs/default changes between runs now update.
 
 ## Components
-- Audio Emitter and One-Shot Audio Emitter: start/end trim and fade-in/fade-out controls.
-- Text Display: Lantern material, rounded background boxes, axial facing mode.
+- Audio Emitter and One-Shot Audio Emitter: start/end trim and fade-in/fade-out controls. Later specimens: six BA_Synth descriptors witnessed in ordinary AudioEmitters (synth speaker copy-out, Dec 19, 2026; acoustic parameters unverified), and DUOLITH-90's fixed emitter-per-track pattern (16 emitters, one track each, gated by bEnabled).
+- Text Display: Lantern material, rounded background boxes, axial facing mode. Later specimen: the sticker album wall, 947 TextDisplay glyph tiles from one repeated recipe (Dec 19, 2026), glyph art at scale.
 
 ## Vehicles and physics
 - Wheel joints: per-wheel friction multiplier; wheels with no engine connected roll freely.
 - Vehicle Engine Lift Multiplier split into separate Horizontal and Vertical Lift Multipliers; existing builds migrate automatically. (Check buggy engine data on next copy-out for the migrated fields.)
-- Gyroscopic torque computation enabled (spinning wheels and flywheels stay stable).
+- Gyroscopic torque computation enabled (spinning wheels and flywheels stay stable). A gyroscope brick component is also witnessed at file level in the Steve mechsuit specimen: BrickComponentData_Gyroscope, sitting unwired inside a microchip; what grid it acts on from there is unsettled.
 - Bearings and sliders enforce a minimum damping value.
 - PhysX 5.13; brick collision storage rewritten; fewer ghost collisions on brick edges.
 
@@ -52,7 +52,7 @@ Devlog #9 (terrain deep dive) was already summarized separately. This note recor
 - `-WorldFile` now supports .brz archive worlds in addition to .brdb databases.
 
 ## File format watch
-- zstd updated to 1.6.0 in the engine. Our parser reads EA3-era files; watch EA4-era saves for schema or compression changes and re-validate the parser against the first EA4 specimen Sean sends.
+- zstd updated to 1.6.0 in the engine. Our parser reads EA3-era files; the parser and brz-tool were validated against the initial CL18263 specimens on Dec 19, 2026 (the item 51 fix: CL18263 moved bundle.json/prefab.json from Meta/ to the archive root), and later saves still get watched for schema or compression changes.
 - UE 5.10; brick renderer rewritten entirely (GPU-driven, mesh shaders); brick text is now GPU vector text (Slug library), sharp at any zoom.
 
 ## Terrain and destruction (headline systems)

@@ -1,10 +1,12 @@
 # Wirescript Deep Scour - findings our documentation does not already have
 
+Baseline: pre-EA4 CL18263. This scour predates EA4; its findings describe the pre-EA4 game and docs unless a dated addendum says otherwise.
+
 Scoured: Dec 17, 2026. Source: wirescript.brickadia.dev (the Wirescript project's own docs site), read directly, page by page.
 
 Purpose: everything the Wirescript docs offer that our Brickadia documentation (review.md, the Documentation space, the notebook, the public repo) does NOT already have. Every item names the exact docs page it came from. Signatures are quoted exactly where the docs give them exactly. Where the docs and Sean's in-game ground truth reads differ, the difference is flagged, never overwritten (Sean's reads win; see "Conflicts and flags" at the end).
 
-This file is findings only. Nothing here has been merged into review.md, the spaces, the repo, or the notebook.
+This file is the sourced findings record. 20 settled items from it were merged into review.md on Dec 17, 2026 (see the Consolidation merge section in review.md); the rest remains findings only, not merged into the spaces, the repo, or the notebook.
 
 ## Coverage - what was actually read
 
@@ -30,13 +32,13 @@ Reference pages read IN FULL (browser line counts):
 | CHANGELOG | 2,181 | /docs/CHANGELOG.html |
 | Overview (docs index) | 69 | /docs/ |
 
-Total: about 18,600 lines across 17 pages.
+Total: 19,636 lines across 17 pages.
 
 Notes on coverage:
 
 - Environment Settings is a real reference page that the docs Overview page does NOT list in its own table of contents. It only appears in the site TOC (/docs/toc.html). Easy to miss; we had never seen it before this scour.
-- The Learn tree (tutorials) was enumerated in full from /docs/toc.html: 25 sections, about 135 lessons, including a Parts section of 52 ready-made circuits. The Parts index page was read in full. One lesson (Writing Libraries) was read in full; Saved Builds, Prefab Files, Imports, and World Control were read in substantial excerpt via search results. The remaining lessons teach the same material as the reference pages and were not each read line by line; lesson-level techniques are covered in the "Examples, lessons, and Parts" section below, limited to what was actually read.
-- The Playground's Examples panel is rendered by JavaScript; a text fetch of wirescript.brickadia.dev shows only "Examples / Files / Prefabs / Loading Wirescript Playground..." and does not enumerate the example files. The examples named inside the docs and CHANGELOG are listed in the Examples section below. The live Examples list itself still needs a live-browser pass to enumerate (parent agent: browser task territory).
+- The Learn tree (tutorials) was enumerated in full from /docs/toc.html: 25 sections, about 135 lessons, including a Parts section of 41 ready-made circuits. The Parts index page was read in full. One lesson (Writing Libraries) was read in full; Saved Builds, Prefab Files, Imports, and World Control were read in substantial excerpt via search results. The remaining lessons teach the same material as the reference pages and were not each read line by line; lesson-level techniques are covered in the "Examples, lessons, and Parts" section below, limited to what was actually read.
+- The Playground's Examples panel is rendered by JavaScript; a text fetch of wirescript.brickadia.dev shows only "Examples / Files / Prefabs / Loading Wirescript Playground..." and does not enumerate the example files. The examples named inside the docs and CHANGELOG are listed in the Examples section below. The live Examples list was enumerated in a live-browser pass on Dec 17, 2026; all 12 examples are summarized in wirescript-playground-examples.md.
 - print.html (the whole book on one page, 51,392 lines) was used for cross-checks and finds, not read end to end.
 
 ---
@@ -403,12 +405,12 @@ Each item: the question as our documentation held it, the answer, and the docs p
 11. Array element-count limit in game: the docs state none (see Limits). If a limit exists, it is in-game-only knowledge; the drafts' 65,536 figure has no docs source.
 12. Per-brick hidden-port inventories beyond Slerp / Rotate Vector: in-game reads only.
 13. The 11 unnamed Bandcamp Vol. I track names and Lilyvert's track names: not a docs question at all; unchanged from music-library-web-scour.md.
-14. The Playground's live Examples list: not enumerable by text fetch. Needs a live-browser pass to list every example file and its code.
+14. RESOLVED Dec 17, 2026: the Playground's live Examples list was enumerated in a live-browser pass; all 12 examples are summarized in wirescript-playground-examples.md. (Originally: not enumerable by text fetch.)
 15. Date Time gate and Entity Teleport Point (catalog-review.md possible misreads): the docs surface time only through `GetUnixTime()` / `FormatDate(...)` and teleport only through the teleport reference type and the Teleport Destination component; no gates by those catalog names appear in the docs. Still possible catalog misreads; only the video settles them.
 
 ## Conflicts and flags (docs vs our sources, and inside the docs)
 
-- DeltaTime: review.md item 10's framing vs Builtins. Builtins documents `DeltaTime() -> float`; the catalog has no such brick. Both are true at their layers. Correction candidate for review.md wording, parent's call.
+- DeltaTime: review.md item 10's framing vs Builtins. Builtins documents `DeltaTime() -> float`; the catalog has no such brick. Both are true at their layers. Correction candidate for review.md wording, parent's call. [Settled Dec 17, 2026: Delta Time IS placeable in game under Wires - Circuits / Timing. Sean's in-game check settled placeability, and review.md's row is updated.]
 - Get Player (Persistent) [Builtins] vs Get Player (Persisted) [455 catalog transcription]. Unresolved; see Still open 8.
 - Enum conversion names: Builtins says `EnumToInt` / `IntToEnum`; the CHANGELOG says `EnumToInteger` / `IntegerToEnum`. Same functions, two namings inside one docs site. Builtins is the reference page; flagged so nobody "corrects" one source with the other.
 - FindPlayer: the Builtins material and a CHANGELOG entry describe it differently (pure value gate returning a player entity by name vs an exec gate returning `character` with Exec/ExecOut ports). Likely a version change recorded in the CHANGELOG; use the Builtins form at build time and expect the exec form in current builds. Flagged, not resolved.

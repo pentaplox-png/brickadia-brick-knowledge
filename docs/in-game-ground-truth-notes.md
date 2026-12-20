@@ -1,6 +1,8 @@
 # In-Game Ground Truth Notes
 Source: Sean, in the game, reading the catalog and brick ports aloud on the voice call, 2026-12-16 evening. This is the highest authority available - direct in-game observation by Sean. Entries here override model drafts and the Gemini transcriptions where they conflict.
 
+Note (Dec 19, 2026): EA4 (CL18263) shipped Dec 19, 2026 and renamed or changed some items recorded here under their EA3 names: Item Spawn was renamed Item Pickup, and the engine Lift Multiplier was split into Horizontal and Vertical Lift Multipliers. Names below are as Sean read them in EA3; see ea4-changelog-cl18263.md for the EA4 changes.
+
 ## 2026-12-16, ~6:22 PM ET
 - Physics: Sean confirmed the documentation should include all the Joints, Micro Joints, Wheels and Flight parts. (Consistent with the 455 catalog's Physics 78, and against the notebook chat source's 377 retraction that dropped Physics.)
 - Mechanics: Sean said Mechanics are not too important for this pass. Main ones he named: Gyroscope, Seat Control Splitter.
@@ -94,7 +96,7 @@ Note: our documentation had NO verified Engine ports before this read (catalog-r
 
 Double-check pass (Sean asked Bungo to find his mistakes in the read, ~6:28 PM ET): Bungo searched the web for an authoritative Engine property list and found NONE - no wiki, Wirescript or changelog source publishes it. The following are pattern inferences from Sean's own read, NOT verified corrections:
 - Items 42-44, the segment Sean stumbled over ("Physical roll pitch. Damping... sorry"): the parallel set is almost certainly Physical Roll Damping / Physical Pitch Damping / Physical Yaw Damping, one per axis. Item 43 as recorded ("Physical Roll Pitch Damping") is the conflation of the pitch and yaw entries. INFERENCE, pending Sean's in-game confirmation.
-- Item 51 "Arcade Response Time Turn": word order likely scrambled; compare item 52 "Arcade Air Grip Response Time". Probable name: Arcade Turn Response Time. INFERENCE.
+- Item 52 "Arcade Response Time Turn": word order likely scrambled; compare item 53 "Arcade Air Grip Response Time". Probable name: Arcade Turn Response Time. INFERENCE.
 - Item 3 "Disabled In World Diagnostics": every other toggle in the list is a verb form (Enabled, Enable Mouse Input); probable name: Disable In-World Diagnostics. INFERENCE, low stakes.
 - Items 45-47 (Roll Input To Yaw / Roll Input To Roll / Yaw Input To Yaw): Sean stumbled at the start of this group too. The three names as recorded are plausible, but a symmetric mapping set might also include Yaw Input To Roll, which he did not read. Do NOT add it on inference; flagged only so Sean can glance at that group in game.
 Everything else in the list reads clean and internally consistent.
@@ -185,7 +187,7 @@ Verified correct against Sean's in-game checks, all recorded in this file or the
 - Quaternion Slerp: visible A, B, Alpha inputs -> quat output; hidden component pins A.X/Y/Z/W and B.X/Y/Z/W revealed by shift-click with the wire tool; gate configs Shortest Path and Clamp Alpha (Wirescript).
 - Rotate Vector (NOT RotationTo - Bungo's one miss, corrected by Sean): inputs Input Vector (X/Y/Z pins) and Input Quaternion (X/Y/Z/W pins) -> rotated vector output. Wirescript v.Rotate(q).
 - General rules: composite-type inputs carry their component sub-pins hidden inside the port, revealed by shift-clicking with the wire tool; a lot of bricks have extra shift-click inputs/functions; a Wirescript signature alone does not establish a brick's full port list.
-- Port colors, final: bool red; int turquoise (greenish blue); float green; color pink; vector yellow; rotator seafoam/light green; quat cyan; object blue (the reference type: player, entity, vehicle grid, brick grid); string orange; brick purple; component gray; exec white.
+- Port colors, final: bool red; int turquoise (greenish blue); float green; color pink; vector yellow; rotator seafoam/light green; quat cyan; object blue (the reference type: player, entity, vehicle grid, brick grid); string orange; brick purple; component gray; exec white; control: solid royal blue.
 - Category counts from the 455 catalog, all confirmed by Sean: Trigonometry 15; Math - Vectors 10 (ports per Wirescript: Make Vector 3-in/1-out, Split Vector 1-in/3-out, Scale 2/1, Magnitude 1/1, Magnitude Squared 1/1, Distance 2/1, Distance Squared 2/1, Normalize 1/1, Dot Product 2/1, Cross Product 2/1); Arrays 25; Maps 10; Strings 18 (3 formatting/construction, 5 search/inspection, 6 manipulation, 4 parsing/encoding).
 - Format String: 8 inputs - Format (string) plus A-G (any, each optional) -> string output.
 - Set Rotation of Entity: exec (white) in, object (blue, the entity) in, rotation (seafoam rotator) in, exec out. Wirescript SetRotation(entity, rot: rotator).
@@ -317,7 +319,7 @@ Utility component / Flight brick. Inputs as read:
 No Control port was mentioned in this read; do not add one.
 
 ## Session close, 2026-12-16 ~7:06 PM ET (Sean: "log this all in your documentation")
-Second half of the call added: Seat (full property list, 2 outputs), Rigid Bearing (7 in, 3 out, complete), Rigid Slider (7 in, 3 out, complete), the Control port color (royal blue), Aerodynamic Surface (11 inputs incl. the Control port), Wheel Joint (22 inputs incl. the Control port and Joint Distance as object reference), universal brick properties (8 booleans), the 27 components in 4 categories plus the component principle, Gyroscope (7 inputs), Thruster (8 inputs).
+Second half of the call added: Seat (full property list, 2 outputs), Rigid Bearing (7 in, 3 out, complete), Rigid Slider (7 in, 3 out, complete), the Control port color (royal blue), Aerodynamic Surface (11 inputs incl. the Control port), Wheel Joint (23 inputs incl. the Control port and Joint Distance as object reference), universal brick properties (8 booleans), the 27 components in 4 categories plus the component principle, Gyroscope (7 inputs), Thruster (8 inputs).
 Still open, marked in place, not guessed: outputs for Aerodynamic Surface, Wheel Joint, Gyroscope, and Thruster (not read this session); the Seat's two missing enum names and the Flying/Ground Controls segmentation; Seat Mode's enum values; Engine input types; Wheel Joint Dampening vs Damping spelling.
 Sean's assessment at close: Bungo has "every single brick pretty much down." Per Sean's standing rule, all of this lives in the working notes only; the Documentation space, Gemini notebook, and Sandbox update at the very end.
 
@@ -329,39 +331,6 @@ Sean's assessment at close: Bungo has "every single brick pretty much down." Per
 
 ## FINAL PHASE AUTHORIZED (Sean, ~7:14 PM ET)
 Sean directed the end phase, in this order: (1) everything learned this session assigned into the documentation notes; (2) update the Brickadia Wire Logic Documentation space; (3) update the Brickadia Wire Logic Sandbox space from it; (4) update the Gemini NotebookLM notebook "Brickadia Wire Documentation" with the finished documentation as the final home of the best version. This supersedes the earlier "spaces and notebooks only at the very end" hold - the end has arrived.
-
-## Sweep/Raycast (Advanced), exact in-game ports (Sean, in game, 2026-12-16 ~7:59 PM ET)
-Inputs, in the order Sean read them:
-- Exec (exec)
-- Collision Channel (enum)
-- Detect Brick Grids (bool)
-- Detect Players 1 (bool)
-- Detect Players 2 (bool)
-- Detect Players 3 (bool)
-- Detect Players 4 (bool)
-- Detect Physics (bool)
-- Detect Map (bool)
-- Origin (vector, with X, Y, Z)
-- Direction (vector, with X, Y, Z)
-- Distance (float)
-- Radius (float)
-- Relative (bool)
-- Ignore Owning Grid (bool)
-- Ignore Entity (Sean was unsure whether the type is entity or object; he described the port as the light blue one)
-- Additional Ignored Entities (gray port; Sean corrected himself away from calling it an object port, and did not name the exact type)
-
-Sean's side note: Detect Players 1 through 4 correspond to the collision channels that are brick properties.
-
-Outputs, in the order Sean read them:
-- Exec Out
-- Hit (exec)
-- Miss (exec)
-- Hit Location (vector)
-- Hit Normal (vector)
-- Hit Distance (float)
-- Hit Entity (object)
-- Hit Brick (purple port; Sean said he thinks it is a brick)
-- Hit Color (color reference, as Sean described it)
 
 Documentation directive (Sean, 2026-12-16 ~8:01 PM ET): make sure this Sweep/Raycast (Advanced) record is in the documentation; if it is not, update the documentation and then update all the other documentation too, including the notebooks and spaces.
 
@@ -491,6 +460,10 @@ All four OR-to-toggle test wires connected. The one refused wire was the feedbac
 
 All three stations pasted clean (204/204 wires). Station V (state mirrored into a Var, skip leg reads the Var) read its exact predicted row and ends ON. Station B (the player's exact loop with BufferTicks(3) in the return leg) also read 1,1,0,1: a BufferTicks DOES hold a bool level at the downstream gate. The loopless control read its designed floor.
 
-### Music player v2.9: CLOSED
+### Music player v2.9: CLOSED (superseded by v3.0)
 
-Built on station V's shape. Sean's test return: 601/601 wires, play works, skip-while-playing changes track without pausing, and shuffle works end to end with the physical buttons (toggle flipped on his presses, Random drew 103.757, index 103 selected Vibe; Vibe is first in the game's listing but index 103 of 111 in the player's bank). Sean confirmed Dec 18, 2026 that the design works as designed (the button arms shuffle mode; NEXT/PREV jump random while armed) and directed that work on the player stop. The player line is closed; v2.9 is the final build. Correction (Sean, Dec 18, 2026, 8:48 PM ET): Sean then chose the one-press design as the design he wants - SHUFFLE jumps straight to a random song and plays it, NEXT/PREV always sequential, shuffle independent - and a v3.0 build on that design is in flight. The standing design going forward is one-press shuffle; v2.9 remains the proven mode-design build.
+Built on station V's shape. Sean's test return: 601/601 wires, play works, skip-while-playing changes track without pausing, and shuffle works end to end with the physical buttons (toggle flipped on his presses, Random drew 103.757, index 103 selected Vibe; Vibe is first in the game's listing but index 103 of 111 in the player's bank). Bank note: the 111 is the full BA_MUS_ identifier set, the 98 component tracks plus 13 non-component identifiers (BA_MUS_New_Beginning_Winter_Holiday and the 12 BA_MUS_OST_ soundtrack tracks), which is how index 103 was reachable; see the reconciliation note in music-identifiers-canonical.md. Sean confirmed Dec 18, 2026 that the design works as designed (the button arms shuffle mode; NEXT/PREV jump random while armed) and directed that work on the player stop. The player line is closed; v2.9 is the final build. [Superseded Dec 18, 2026: Sean chose the one-press design and the player line continued with v3.0; see the correction in this entry.] Correction (Sean, Dec 18, 2026, 8:48 PM ET): Sean then chose the one-press design as the design he wants - SHUFFLE jumps straight to a random song and plays it, NEXT/PREV always sequential, shuffle independent - and a v3.0 build on that design is in flight. The standing design going forward is one-press shuffle; v2.9 remains the proven mode-design build.
+
+### Test-25: FormatText f64 rendering (Dec 19, 2026)
+
+Game-confirmed by Sean's copy-out returns (two runs the same day). A FormatText gate with format string "{A}" fed an f64 renders the value TRIMMED: 30.0 renders as "30" and 30.25 renders as "30.25", not fixed-decimal ("30.000000"). Evidence: the stored runtime strings in the return files (Select pass-gates and latched Vars both hold "30" / "30.25"); first return PRESSED counter 78, second return (the Downloads-delivered copy) PRESSED counter 20, matching Sean's stated press counts, so the copy-outs captured true live state. This closes the last UNVERIFIED claim from the Dec 19, 2026 Gemini code peer review (final tally 19 confirmed, 6 refuted, 0 unverified) and settles the music player delay-readout format: FormatText readouts show trimmed numbers.

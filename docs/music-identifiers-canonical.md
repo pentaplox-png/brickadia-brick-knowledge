@@ -2,6 +2,8 @@
 
 Created 2026-12-17 (consolidation). This file supersedes the identifier lists in ba-mus-identifiers.md and wirescript-site-census.md section B2 as the single list to build from. Both source files remain in the folder as the records of how each list was captured.
 
+Scope note: this list covers the EA3 identifier set. It does not yet cover EA4's Music Reference gate (CL18263); no EA4 music identifiers have been enumerated yet.
+
 ## Sources reconciled
 1. **Playground autocomplete** (ba-mus-identifiers.md): 111 identifiers enumerated Dec 17, 2026 by walking the $BrickAudioDescriptor/ autocomplete dropdown in the Wirescript Playground editor, with prefix cross-checks (BA_MUS_O returned exactly the 12 BA_MUS_OST_ items; BA_MUS_N returned exactly one).
 2. **brdb external asset catalog** (wirescript-site-census.md section B2): 114 identifiers from brdb::assets::external (docs.rs), the game's external asset catalog. Names there are SCREAMING_SNAKE constants; converted back to asset-name form here (BA_MUS_COMPONENT_APX_ALLEGRO = BA_MUS_Component_APX_Allegro).
@@ -14,7 +16,9 @@ The only difference is one family the autocomplete pass never probed: the brdb c
 **Canonical total: 114 identifiers** (111 BA_MUS_ + 3 MUS_).
 
 ## The shuffle array set - BA_MUS_Component_* (98) - MARKED
-These 98 are the brick-playable component music set, the array for Sean's shuffle build. Written as full asset references ($BrickAudioDescriptor/<name>):
+These 98 are the brick-playable component music set. Written as full asset references ($BrickAudioDescriptor/<name>):
+
+Reconciliation (Dec 19, 2026): an earlier version of this section called these 98 "the array for Sean's shuffle build." Sean's shipped v2.9 player drew index 103 in game, which a 98-entry array cannot produce. The bank the player actually used held 111 entries: the 98 component tracks plus 13 non-component identifiers (BA_MUS_New_Beginning_Winter_Holiday and the 12 BA_MUS_OST_ soundtrack tracks, listed under "Not in the shuffle set" below). 98 + 13 = 111. The 98 remain the component-only subset; the v2.9 shuffle bank was the full 111.
 
 - **APX_ (42):** Allegro, Apogee, Arcadia, Arena, Canopy_of_Light, Carrier, Clockwork, Crypt, Elegant, Enchantment, Explorers, Frog, Fusion, LaRosa, Lux, Mainframe, Majestic, Mellow, Micro, Mission, Moment, Mood, Musicbox, Noir, Oasis, OpenRange, Pulse, Refraction, Sanctuary, Serenity, SetSail, Shadow, Spies, Stanced, Stroll, Testarossa, Tetsuzanko, TheEntertainer, ToTheEnd, Tranquil, Wings, Wonder
 - **Basil_ (13):** BrainChatter, CoffeeShop, DriveAtDusk, HerWay, JourneyThroughTime, MarchingThroughTheClouds, MrAlbertson, Nights, OceanSide, Puzzled, Quantum, Spaced, SunsetCoffee
@@ -41,7 +45,7 @@ Notes on the set:
 - **Only in the autocomplete list (0):** none. Every BA_MUS_ name from the editor is also in the brdb catalog, and vice versa.
 
 ## Still open (unchanged by this reconciliation)
-- **Lilyvert:** the EA3 changelog (CL14731) says the volume of all of Lilyvert's in-game music was raised, so Lilyvert has multiple tracks in the game, but no identifier in either source carries the name Lilyvert and no web source names any Lilyvert track. One of the composer prefixes above is presumably Lilyvert's; unidentifiable from identifiers alone. OPEN - see open-items.md.
+- **Lilyvert:** RESOLVED Dec 17, 2026. Lilyvert is the Basil prefix: Sean's in-game picker lists 13 Lilyvert tracks and 12 of the 13 map name for name to BA_MUS_Component_Basil_* identifiers; one unmatched pair remains (picker "Fell Aslee..." vs identifier CoffeeShop), flagged unresolved rather than forced. See the "Lilyvert identified" section below.
 - **Display names:** this file is the identifier layer only. What the in-game picker shows for each identifier comes from Sean's picker video; the mapping is mostly mechanical (Musicbox = "Music Box", OpenRange = "Open Range", Canopy_of_Light = "Canopy of Light") but exact picker spellings are not confirmed here.
 
 ## Lilyvert identified (Dec 17, 2026, Sean's in-game picker screenshot)
