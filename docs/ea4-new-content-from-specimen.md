@@ -140,3 +140,20 @@ Everything in this section comes from the game's own install API data (Brickadia
 - The resizable Octo is witnessed: PB_DefaultOcto (procedural, absent from the EA3 catalog) in four distinct stored sizes, [5,5,2], [10,10,30], [10,10,2], [15,10,22]. The stretched pair ([10,10,30] and [15,10,22]) matches no catalog entry and proves free resizing in footprint and height; the flat pair sits at the two flat stock footprints. The Octo obeys the standard size quantization (full X/Y divisible by 10, full Z divisible by 4).
 - Sean's ground truth with the plate: "only two octo bricks can be resized." The file confines resizability to PB_DefaultOcto; the plate's nine B_ Octo variants (B_1x and B_2x T, T_Inv, 90Deg, 90Deg_Inv, B_2x_Octo_Cone, two instances each) are fixed-size basic bricks.
 - NOT in this specimen, checked explicitly: Draggable (the file's component table is empty), inverted tiles (no tile assets at all; the _Inv names present are inverted Octo variants), curved Rail bricks (no rail assets at all). Those three, plus a driven base-game train, remain unwitnessed at file level.
+
+## Addendum, Dec 20, 2026: JVS Manhole Cover (CL18323 gallery file)
+
+Two corroborations from a real EA4 gallery file dissected
+in the lab (JVS Manhole Cover, created Dec 20, 2026; full
+study in the lab's dissections folder):
+
+- Its GlobalData material table carries all 7 materials
+  including BMC_Lantern at index 4, matching the Wirescript
+  2.7.0 finding that BrickMaterial gained Lantern as a
+  seventh member. Table presence only; no brick in the
+  prefab uses it.
+- Its TextDisplay component data carries the background-box
+  fields (BackgroundColor, BackgroundPadding,
+  BackgroundCornerRadius, bBackground) in the wild,
+  matching the CL18366 hotfix line about background box
+  options for the Display Text gate.
