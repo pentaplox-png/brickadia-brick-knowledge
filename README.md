@@ -2,7 +2,7 @@
 
 Community documentation for Brickadia's wire system: every brick in the in-game catalog, what it does, and its exact ports and data types.
 
-Last synced: December 22, 2026
+Last synced: December 24, 2026
 
 ## Start here
 
@@ -13,7 +13,7 @@ Last synced: December 22, 2026
 ## Sources and method
 
 - `docs/in-game-catalog-455.md` - the full in-game catalog inventory, transcribed from an in-game scroll of every category with advanced bricks shown.
-- `docs/in-game-ground-truth-notes.md` - direct in-game reads of individual bricks (ports, types, hidden shift-click pins, property lists), recorded Dec 16 to 20, 2026, plus the Dec 20, 2026 S1 GalleryCache specimen study: 79 game-authored prefabs dissected in 10 batches (file shapes, null shapes in saved component data, size quantization exceptions, microchip boundary pins, 64-bit wire math), closed that day. Highest authority in this repo.
+- `docs/in-game-ground-truth-notes.md` - direct in-game reads of individual bricks (ports, types, hidden shift-click pins, property lists), recorded Dec 16 to 20, 2026, plus the Dec 20, 2026 S1 GalleryCache specimen study: 79 game-authored prefabs dissected in 10 batches (file shapes, null shapes in saved component data, size quantization exceptions, microchip boundary pins, 64-bit wire math), closed that day, and a Dec 23, 2026 find: the froggyqol get_weight gate is mod content, not vanilla, and the game version is now CL18384. Highest authority in this repo.
 - `docs/review.md` - the verified master brick list, cross-checked against the Wirescript project's documentation (wirescript.brickadia.dev) and four independent AI drafts.
 - `docs/report.md` - the consolidated rebuild brief and master summary tying the sources together.
 - `docs/brickadia-dev-tools-census.md` - the Dec 18, 2026 sweep of every tool on brickadia.dev and the brickadia-community guides, each checked against its own site or repo with a currency verdict. Verified there: BrickCartographer renders top-down 2D maps only; two true-3D .brz viewers exist (a browser viewer and Kmschr's dlorp), though dlorp v0.1.0 cannot decode current saves.
