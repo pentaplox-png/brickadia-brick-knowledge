@@ -792,3 +792,10 @@ The S1 study is closed. Ten batches, 79 prefabs through Jim's findings documents
 - The same bundle stamps gameVersion CL18384, newer than
   CL18263 + hotfixes (CL18323/18348/18366) previously
   tracked. Sean's game has updated past our last record.
+
+## Dec 24, 2026: frozen entity behavior (Sean, in game, tested)
+
+Source: Sean's own in-game testing, reported on the Dec 24, 2026 voice call during the My Buddy Follower design session. Ground truth, Sean-tested:
+
+- **Set Rotation and Set Quaternion DO rotate a frozen entity.** Freezing (Set Entity Frozen) blocks only the additive/physics-driven paths: **Add Rotation and Add Velocity do nothing while frozen.** Direct setters still write the transform.
+- **Microchips keep running while frozen.** A microchip on a frozen/locked entity continues executing normally; freezing the entity does not shut down chip logic. This is what makes the Buddy Follower's parked/sleep design work: the body can sit frozen at zero physics cost while the chip keeps watching distance and command inputs, and the look-at can still turn the body via the Set Rotation / quaternion path.
